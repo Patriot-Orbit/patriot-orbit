@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-11-28 21:56 UTC
+Patriot Orbit Update — 2026-11-28 22:56 UTC
 
 No significant orbital changes detected this run.
 
@@ -32,12 +32,12 @@ Pull statistics:
   BEIDOU              56 objects  (Space-Track, 0.3s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
-  FENGYUN           1944 objects  (Space-Track, 0.6s)
+  FENGYUN           1944 objects  (Space-Track, 0.4s)
   HAIYANG             10 objects  (Space-Track, 0.3s)
   JILIN               23 objects  (Space-Track, 0.3s)
   TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.3s)
-  COSMOS            2795 objects  (Space-Track, 0.5s)
+  COSMOS            2795 objects  (Space-Track, 0.4s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
   MALLIGYONG           1 objects  (Space-Track, 0.3s)
