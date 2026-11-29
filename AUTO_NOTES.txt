@@ -1,7 +1,6 @@
-Patriot Orbit Update — 2026-11-29 22:01 UTC
+Patriot Orbit Update — 2026-11-29 22:59 UTC
 
-Significant Orbital Changes Detected:
-- GAOFEN 11 2 (NORAD 46396): Mean motion 15.2373 → 15.2327
+No significant orbital changes detected this run.
 
 Chinese Activity: 2607 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
@@ -29,7 +28,7 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5563
 
 Pull statistics:
-  YAOGAN             257 objects  (Space-Track, 0.3s)
+  YAOGAN             257 objects  (Space-Track, 0.4s)
   BEIDOU              56 objects  (Space-Track, 0.3s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
@@ -38,9 +37,9 @@ Pull statistics:
   JILIN               23 objects  (Space-Track, 0.3s)
   TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.3s)
-  COSMOS            2798 objects  (Space-Track, 0.4s)
+  COSMOS            2798 objects  (Space-Track, 0.5s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
-  MALLIGYONG           1 objects  (Space-Track, 0.5s)
-  KHAYYAM              1 objects  (Space-Track, 0.4s)
+  MALLIGYONG           1 objects  (Space-Track, 0.3s)
+  KHAYYAM              1 objects  (Space-Track, 0.3s)
   SAFIR                2 objects  (Space-Track, 0.3s)
