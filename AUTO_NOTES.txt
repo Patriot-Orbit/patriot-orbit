@@ -1,14 +1,6 @@
-Patriot Orbit Update — 2026-11-29 09:02 UTC
+Patriot Orbit Update — 2026-11-29 10:02 UTC
 
-Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 29771): Mean motion 15.5599 → 15.5661
-- FENGYUN 1C DEB (NORAD 31281): Mean motion 15.4815 → 15.4827
-- FENGYUN 1C DEB (NORAD 31327): Mean motion 15.2895 → 15.2908
-- FENGYUN 1C DEB (NORAD 41003): Mean motion 14.9277 → 14.9314
-- COSMOS 1275 DEB (NORAD 15767): Mean motion 15.1963 → 15.1974
-- COSMOS 2592 (NORAD 65268): Mean motion 15.9642 → 15.9630
-- COSMOS 2593 (NORAD 65269): Mean motion 15.9645 → 15.9635
-- COSMOS 2616 (NORAD 68827): Mean motion 15.9382 → 15.9401
+No significant orbital changes detected this run.
 
 Chinese Activity: 2614 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
@@ -36,18 +28,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5578
 
 Pull statistics:
-  YAOGAN             257 objects  (Space-Track, 0.4s)
-  BEIDOU              56 objects  (Space-Track, 0.4s)
+  YAOGAN             257 objects  (Space-Track, 0.3s)
+  BEIDOU              56 objects  (Space-Track, 0.3s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
-  QIANFAN            266 objects  (Space-Track, 0.4s)
+  QIANFAN            266 objects  (Space-Track, 0.3s)
   FENGYUN           1943 objects  (Space-Track, 0.4s)
-  HAIYANG             10 objects  (Space-Track, 0.4s)
+  HAIYANG             10 objects  (Space-Track, 0.3s)
   JILIN               23 objects  (Space-Track, 0.3s)
-  TIANHUI             14 objects  (Space-Track, 0.4s)
+  TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.4s)
-  COSMOS            2806 objects  (Space-Track, 0.5s)
+  COSMOS            2806 objects  (Space-Track, 0.4s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
   MALLIGYONG           1 objects  (Space-Track, 0.3s)
-  KHAYYAM              1 objects  (Space-Track, 0.4s)
+  KHAYYAM              1 objects  (Space-Track, 0.3s)
   SAFIR                2 objects  (Space-Track, 0.3s)
