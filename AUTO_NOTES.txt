@@ -1,8 +1,7 @@
-Patriot Orbit Update — 2026-11-29 21:00 UTC
+Patriot Orbit Update — 2026-11-29 22:01 UTC
 
 Significant Orbital Changes Detected:
-- YAOGAN-35 04A (NORAD 53522): Mean motion 15.2306 → 15.2296
-- KANOPUS-V 6 (NORAD 43877): Mean motion 15.3637 → 15.3625
+- GAOFEN 11 2 (NORAD 46396): Mean motion 15.2373 → 15.2327
 
 Chinese Activity: 2607 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
@@ -14,9 +13,9 @@ Chinese Activity: 2607 objects tracked.
 - QIANFAN: 266 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 2953 objects tracked.
+Russian Activity: 2952 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2799 objects
+- COSMOS: 2798 objects
 - GLONASS: 140 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -27,21 +26,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5564
+Total objects in master file: 5563
 
 Pull statistics:
   YAOGAN             257 objects  (Space-Track, 0.3s)
   BEIDOU              56 objects  (Space-Track, 0.3s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
-  QIANFAN            266 objects  (Space-Track, 0.6s)
-  FENGYUN           1936 objects  (Space-Track, 1.3s)
-  HAIYANG             10 objects  (Space-Track, 0.6s)
-  JILIN               23 objects  (Space-Track, 0.5s)
-  TIANHUI             14 objects  (Space-Track, 0.4s)
+  QIANFAN            266 objects  (Space-Track, 0.3s)
+  FENGYUN           1936 objects  (Space-Track, 0.4s)
+  HAIYANG             10 objects  (Space-Track, 0.3s)
+  JILIN               23 objects  (Space-Track, 0.3s)
+  TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.3s)
-  COSMOS            2799 objects  (Space-Track, 0.4s)
+  COSMOS            2798 objects  (Space-Track, 0.4s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
-  MALLIGYONG           1 objects  (Space-Track, 0.3s)
-  KHAYYAM              1 objects  (Space-Track, 0.3s)
+  MALLIGYONG           1 objects  (Space-Track, 0.5s)
+  KHAYYAM              1 objects  (Space-Track, 0.4s)
   SAFIR                2 objects  (Space-Track, 0.3s)
