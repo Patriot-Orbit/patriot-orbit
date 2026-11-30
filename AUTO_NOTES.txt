@@ -1,21 +1,7 @@
-Patriot Orbit Update — 2026-11-30 21:00 UTC
+Patriot Orbit Update — 2026-11-30 22:13 UTC
 
 Significant Orbital Changes Detected:
-- QIANFAN-1 (NORAD 60379): Mean motion 13.5884 → 13.5917
-- QIANFAN-124 (NORAD 68651): Mean motion 13.4748 → 13.5103
-- QIANFAN-207 (NORAD 69806): Mean motion 13.5015 → 13.5221
-- QIANFAN-208 (NORAD 69807): Mean motion 13.5160 → 13.5369
-- QIANFAN-221 (NORAD 69850): Mean motion 13.4691 → 13.5104
-- QIANFAN-245 (NORAD 100698): Mean motion 13.5321 → 13.5042
-- FENGYUN 1C DEB (NORAD 29771): Mean motion 15.5858 → 15.5893
-- FENGYUN 1C DEB (NORAD 31441): Mean motion 15.1717 → 15.1929
-- FENGYUN 1C DEB (NORAD 33663): Mean motion 14.8172 → 14.8183
-- FENGYUN 1C DEB (NORAD 38494): Mean motion 14.0461 → 14.0473
-- FENGYUN 1C DEB (NORAD 47029): Mean motion 15.2089 → 15.2122
-- COSMOS 2251 DEB (NORAD 35837): Mean motion 13.6611 → 13.6622
-- COSMOS 1275 DEB (NORAD 42101): Mean motion 15.2046 → 15.2152
-- COSMOS 2601 (NORAD 67675): Mean motion 15.2710 → 15.2739
-- COSMOS 2603 (NORAD 67677): Mean motion 15.2793 → 15.2805
+- YAOGAN-39 01A (NORAD 57727): Mean motion 15.2303 → 15.2292
 
 Chinese Activity: 2605 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
@@ -43,18 +29,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5567
 
 Pull statistics:
-  YAOGAN             257 objects  (Space-Track, 0.3s)
-  BEIDOU              56 objects  (Space-Track, 0.3s)
+  YAOGAN             257 objects  (Space-Track, 0.4s)
+  BEIDOU              56 objects  (Space-Track, 0.4s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
-  QIANFAN            266 objects  (Space-Track, 0.3s)
-  FENGYUN           1934 objects  (Space-Track, 0.4s)
+  QIANFAN            266 objects  (Space-Track, 0.4s)
+  FENGYUN           1934 objects  (Space-Track, 0.5s)
   HAIYANG             10 objects  (Space-Track, 0.3s)
-  JILIN               23 objects  (Space-Track, 0.4s)
-  TIANHUI             14 objects  (Space-Track, 0.3s)
+  JILIN               23 objects  (Space-Track, 1.8s)
+  TIANHUI             14 objects  (Space-Track, 0.5s)
   GLONASS            140 objects  (Space-Track, 0.3s)
   COSMOS            2804 objects  (Space-Track, 0.5s)
-  KANOPUS              5 objects  (Space-Track, 0.3s)
+  KANOPUS              5 objects  (Space-Track, 0.4s)
   RESURS               9 objects  (Space-Track, 0.3s)
-  MALLIGYONG           1 objects  (Space-Track, 0.4s)
-  KHAYYAM              1 objects  (Space-Track, 0.3s)
+  MALLIGYONG           1 objects  (Space-Track, 0.3s)
+  KHAYYAM              1 objects  (Space-Track, 0.4s)
   SAFIR                2 objects  (Space-Track, 0.3s)
