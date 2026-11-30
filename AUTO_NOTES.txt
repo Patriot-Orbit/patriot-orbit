@@ -1,22 +1,46 @@
-Patriot Orbit Update — 2026-11-30 04:37 UTC
+Patriot Orbit Update — 2026-11-30 06:31 UTC
 
 Significant Orbital Changes Detected:
-- YAOGAN-35 05A (NORAD 53760): Mean motion 15.2307 → 15.2295
-- YAOGAN-43 02B (NORAD 60946): Mean motion 15.2310 → 15.2298
+- YAOGAN-50 02 DEB (NORAD 100571): Mean motion 13.9022 → 13.9032
+- YAOGAN-50 02 DEB (NORAD 100576): Mean motion 14.4505 → 14.4533
+- YAOGAN-50 02 DEB (NORAD 100578): Mean motion 14.3967 → 14.3990
+- YAOGAN-50 02 DEB (NORAD 100579): Mean motion 14.3019 → 14.3042
+- YAOGAN-50 02 DEB (NORAD 100581): Mean motion 14.3358 → 14.3379
+- YAOGAN-50 02 DEB (NORAD 100582): Mean motion 14.2414 → 14.2433
+- YAOGAN-50 02 DEB (NORAD 100584): Mean motion 14.1307 → 14.1317
+- YAOGAN-50 02 DEB (NORAD 100587): Mean motion 14.1485 → 14.1496
+- YAOGAN-50 02 DEB (NORAD 100588): Mean motion 14.1848 → 14.1859
+- YAOGAN-50 02 DEB (NORAD 100598): Mean motion 14.1734 → 14.1760
+- YAOGAN-50 02 DEB (NORAD 100807): Mean motion 14.0394 → 14.0404
+- YAOGAN-50 02 DEB (NORAD 100810): Mean motion 14.1426 → 14.1449
+- YAOGAN-50 02 DEB (NORAD 100813): Mean motion 14.0979 → 14.0991
+- YAOGAN-50 02 DEB (NORAD 100817): Mean motion 13.9635 → 13.9653
+- YAOGAN-50 02 DEB (NORAD 100818): Mean motion 13.9671 → 13.9686
+- YAOGAN-50 02 DEB (NORAD 101403): Mean motion 13.9966 → 13.9978
+- YAOGAN-50 02 DEB (NORAD 101405): Mean motion 14.2797 → 14.2837
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion 15.9499 → 15.9510
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion 15.9499 → 15.9510
+- QIANFAN-124 (NORAD 68651): Mean motion 13.5111 → 13.4748
+- QIANFAN-154 (NORAD 69113): Mean motion 13.4698 → 13.5103
+- QIANFAN-204 (NORAD 69803): Mean motion 13.4710 → 13.5076
+- QIANFAN-249 (NORAD 101264): Mean motion 14.2378 → 14.1683
+- QIANFAN-250 (NORAD 101265): Mean motion 14.2390 → 14.1691
+- QIANFAN-251 (NORAD 101266): Mean motion 14.2421 → 14.1698
+- ...and 32 more changes
 
-Chinese Activity: 2611 objects tracked.
+Chinese Activity: 2614 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
 - BEIDOU: 56 objects
-- FENGYUN: 1940 objects
+- FENGYUN: 1943 objects
 - GAOFEN: 45 objects
 - HAIYANG: 10 objects
 - JILIN: 23 objects
 - QIANFAN: 266 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 2953 objects tracked.
+Russian Activity: 2957 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2799 objects
+- COSMOS: 2803 objects
 - GLONASS: 140 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -27,19 +51,19 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5568
+Total objects in master file: 5575
 
 Pull statistics:
   YAOGAN             257 objects  (Space-Track, 0.3s)
-  BEIDOU              56 objects  (Space-Track, 0.3s)
-  GAOFEN              45 objects  (Space-Track, 0.3s)
+  BEIDOU              56 objects  (Space-Track, 0.4s)
+  GAOFEN              45 objects  (Space-Track, 0.4s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
-  FENGYUN           1940 objects  (Space-Track, 0.4s)
+  FENGYUN           1943 objects  (Space-Track, 0.4s)
   HAIYANG             10 objects  (Space-Track, 0.3s)
   JILIN               23 objects  (Space-Track, 0.3s)
   TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.3s)
-  COSMOS            2799 objects  (Space-Track, 0.4s)
+  COSMOS            2803 objects  (Space-Track, 0.4s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
   MALLIGYONG           1 objects  (Space-Track, 0.3s)
