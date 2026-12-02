@@ -1,9 +1,9 @@
-Patriot Orbit Update — 2026-12-01 23:56 UTC
+Patriot Orbit Update — 2026-12-02 02:26 UTC
 
 No significant orbital changes detected this run.
 
-Chinese Activity: 2598 objects tracked.
-- Yaogan: 258 objects (includes known debris and triplets).
+Chinese Activity: 2597 objects tracked.
+- Yaogan: 257 objects (includes known debris and triplets).
 - BEIDOU: 56 objects
 - FENGYUN: 1926 objects
 - GAOFEN: 45 objects
@@ -12,9 +12,9 @@ Chinese Activity: 2598 objects tracked.
 - QIANFAN: 266 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 2958 objects tracked.
+Russian Activity: 2954 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2804 objects
+- COSMOS: 2800 objects
 - GLONASS: 140 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -25,19 +25,19 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5560
+Total objects in master file: 5555
 
 Pull statistics:
-  YAOGAN             258 objects  (Space-Track, 0.4s)
+  YAOGAN             257 objects  (Space-Track, 0.3s)
   BEIDOU              56 objects  (Space-Track, 0.3s)
-  GAOFEN              45 objects  (Space-Track, 0.3s)
+  GAOFEN              45 objects  (Space-Track, 0.4s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
-  FENGYUN           1926 objects  (Space-Track, 0.5s)
+  FENGYUN           1926 objects  (Space-Track, 0.4s)
   HAIYANG             10 objects  (Space-Track, 0.3s)
-  JILIN               23 objects  (Space-Track, 0.3s)
+  JILIN               23 objects  (Space-Track, 0.4s)
   TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.4s)
-  COSMOS            2804 objects  (Space-Track, 0.4s)
+  COSMOS            2800 objects  (Space-Track, 0.5s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
   MALLIGYONG           1 objects  (Space-Track, 0.3s)
