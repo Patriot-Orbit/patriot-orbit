@@ -1,9 +1,6 @@
-Patriot Orbit Update — 2026-12-05 19:06 UTC
+Patriot Orbit Update — 2026-12-05 20:06 UTC
 
-Significant Orbital Changes Detected:
-- QIANFAN-153 (NORAD 69112): Mean motion 13.4728 → 13.5105
-- FENGYUN 1C DEB (NORAD 30716): Mean motion 15.0068 → 15.0081
-- FENGYUN 1C DEB (NORAD 31492): Mean motion 14.8504 → 14.8516
+No significant orbital changes detected this run.
 
 Chinese Activity: 2607 objects tracked.
 - Yaogan: 257 objects (includes known debris and triplets).
@@ -31,18 +28,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5578
 
 Pull statistics:
-  YAOGAN             257 objects  (Space-Track, 0.3s)
-  BEIDOU              56 objects  (Space-Track, 0.3s)
+  YAOGAN             257 objects  (Space-Track, 0.4s)
+  BEIDOU              56 objects  (Space-Track, 0.4s)
   GAOFEN              45 objects  (Space-Track, 0.4s)
-  QIANFAN            266 objects  (Space-Track, 0.3s)
+  QIANFAN            266 objects  (Space-Track, 0.5s)
   FENGYUN           1936 objects  (Space-Track, 0.4s)
   HAIYANG             10 objects  (Space-Track, 0.3s)
-  JILIN               23 objects  (Space-Track, 0.4s)
-  TIANHUI             14 objects  (Space-Track, 0.4s)
-  GLONASS            140 objects  (Space-Track, 0.3s)
+  JILIN               23 objects  (Space-Track, 0.3s)
+  TIANHUI             14 objects  (Space-Track, 0.3s)
+  GLONASS            140 objects  (Space-Track, 0.4s)
   COSMOS            2813 objects  (Space-Track, 0.5s)
-  KANOPUS              5 objects  (Space-Track, 0.3s)
+  KANOPUS              5 objects  (Space-Track, 0.4s)
   RESURS               9 objects  (Space-Track, 0.4s)
-  MALLIGYONG           1 objects  (Space-Track, 0.4s)
-  KHAYYAM              1 objects  (Space-Track, 0.3s)
+  MALLIGYONG           1 objects  (Space-Track, 0.5s)
+  KHAYYAM              1 objects  (Space-Track, 0.4s)
   SAFIR                2 objects  (Space-Track, 0.3s)
