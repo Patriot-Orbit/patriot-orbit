@@ -1,6 +1,9 @@
-Patriot Orbit Update — 2026-12-06 15:02 UTC
+Patriot Orbit Update — 2026-12-06 15:58 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- COSMOS 2251 DEB (NORAD 33765): Mean motion 15.3931 → 15.3942
+- COSMOS 2251 DEB (NORAD 34006): Mean motion 15.4097 → 15.4127
+- COSMOS 2251 DEB (NORAD 34036): Mean motion 15.5049 → 15.5102
 
 Chinese Activity: 2596 objects tracked.
 - Yaogan: 255 objects (includes known debris and triplets).
@@ -28,18 +31,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5562
 
 Pull statistics:
-  YAOGAN             255 objects  (Space-Track, 0.3s)
-  BEIDOU              56 objects  (Space-Track, 0.3s)
+  YAOGAN             255 objects  (Space-Track, 0.4s)
+  BEIDOU              56 objects  (Space-Track, 0.4s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
   FENGYUN           1927 objects  (Space-Track, 0.4s)
-  HAIYANG             10 objects  (Space-Track, 0.3s)
+  HAIYANG             10 objects  (Space-Track, 0.4s)
   JILIN               23 objects  (Space-Track, 0.3s)
   TIANHUI             14 objects  (Space-Track, 0.4s)
-  GLONASS            140 objects  (Space-Track, 0.4s)
+  GLONASS            140 objects  (Space-Track, 0.3s)
   COSMOS            2808 objects  (Space-Track, 0.5s)
-  KANOPUS              5 objects  (Space-Track, 0.4s)
-  RESURS               9 objects  (Space-Track, 0.4s)
-  MALLIGYONG           1 objects  (Space-Track, 0.3s)
-  KHAYYAM              1 objects  (Space-Track, 0.3s)
-  SAFIR                2 objects  (Space-Track, 0.4s)
+  KANOPUS              5 objects  (Space-Track, 0.3s)
+  RESURS               9 objects  (Space-Track, 0.3s)
+  MALLIGYONG           1 objects  (Space-Track, 0.4s)
+  KHAYYAM              1 objects  (Space-Track, 0.4s)
+  SAFIR                2 objects  (Space-Track, 0.3s)
