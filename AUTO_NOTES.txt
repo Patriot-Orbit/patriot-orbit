@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-06 13:13 UTC
+Patriot Orbit Update — 2026-12-06 14:15 UTC
 
 No significant orbital changes detected this run.
 
@@ -12,9 +12,9 @@ Chinese Activity: 2597 objects tracked.
 - QIANFAN: 266 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 2964 objects tracked.
+Russian Activity: 2963 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2810 objects
+- COSMOS: 2809 objects
 - GLONASS: 140 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -25,21 +25,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5565
+Total objects in master file: 5564
 
 Pull statistics:
-  YAOGAN             255 objects  (Space-Track, 0.4s)
-  BEIDOU              56 objects  (Space-Track, 0.3s)
+  YAOGAN             255 objects  (Space-Track, 0.3s)
+  BEIDOU              56 objects  (Space-Track, 0.4s)
   GAOFEN              45 objects  (Space-Track, 0.3s)
   QIANFAN            266 objects  (Space-Track, 0.4s)
   FENGYUN           1928 objects  (Space-Track, 0.4s)
-  HAIYANG             10 objects  (Space-Track, 0.3s)
+  HAIYANG             10 objects  (Space-Track, 0.4s)
   JILIN               23 objects  (Space-Track, 0.4s)
-  TIANHUI             14 objects  (Space-Track, 0.3s)
-  GLONASS            140 objects  (Space-Track, 0.4s)
-  COSMOS            2810 objects  (Space-Track, 0.5s)
+  TIANHUI             14 objects  (Space-Track, 0.4s)
+  GLONASS            140 objects  (Space-Track, 0.3s)
+  COSMOS            2809 objects  (Space-Track, 0.6s)
   KANOPUS              5 objects  (Space-Track, 0.3s)
   RESURS               9 objects  (Space-Track, 0.3s)
-  MALLIGYONG           1 objects  (Space-Track, 0.4s)
-  KHAYYAM              1 objects  (Space-Track, 0.4s)
+  MALLIGYONG           1 objects  (Space-Track, 0.3s)
+  KHAYYAM              1 objects  (Space-Track, 0.5s)
   SAFIR                2 objects  (Space-Track, 0.3s)
