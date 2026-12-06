@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-06 21:00 UTC
+Patriot Orbit Update — 2026-12-06 21:59 UTC
 
 No significant orbital changes detected this run.
 
@@ -30,16 +30,16 @@ Total objects in master file: 5558
 Pull statistics:
   YAOGAN             255 objects  (Space-Track, 0.4s)
   BEIDOU              56 objects  (Space-Track, 0.4s)
-  GAOFEN              45 objects  (Space-Track, 0.4s)
-  QIANFAN            266 objects  (Space-Track, 0.6s)
+  GAOFEN              45 objects  (Space-Track, 0.3s)
+  QIANFAN            266 objects  (Space-Track, 0.3s)
   FENGYUN           1926 objects  (Space-Track, 0.4s)
-  HAIYANG             10 objects  (Space-Track, 1.6s)
-  JILIN               23 objects  (Space-Track, 0.6s)
-  TIANHUI             14 objects  (Space-Track, 0.6s)
-  GLONASS            140 objects  (Space-Track, 1.0s)
-  COSMOS            2805 objects  (Space-Track, 2.1s)
-  KANOPUS              5 objects  (Space-Track, 0.9s)
-  RESURS               9 objects  (Space-Track, 0.7s)
-  MALLIGYONG           1 objects  (Space-Track, 0.4s)
-  KHAYYAM              1 objects  (Space-Track, 0.5s)
+  HAIYANG             10 objects  (Space-Track, 0.3s)
+  JILIN               23 objects  (Space-Track, 0.3s)
+  TIANHUI             14 objects  (Space-Track, 0.4s)
+  GLONASS            140 objects  (Space-Track, 0.3s)
+  COSMOS            2805 objects  (Space-Track, 0.4s)
+  KANOPUS              5 objects  (Space-Track, 0.3s)
+  RESURS               9 objects  (Space-Track, 0.3s)
+  MALLIGYONG           1 objects  (Space-Track, 0.3s)
+  KHAYYAM              1 objects  (Space-Track, 0.3s)
   SAFIR                2 objects  (Space-Track, 0.4s)
