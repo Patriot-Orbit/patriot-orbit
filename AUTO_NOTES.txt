@@ -1,6 +1,30 @@
-Patriot Orbit Update — 2026-12-07 04:30 UTC
+Patriot Orbit Update — 2026-12-07 06:31 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- YAOGAN-50 02 DEB (NORAD 100576): Mean motion 14.4695 → 14.4725
+- QIANFAN-1 (NORAD 60379): Mean motion 13.6430 → 13.6443
+- QIANFAN-11 (NORAD 60389): Mean motion 13.7197 → 13.7269
+- QIANFAN-13 (NORAD 60391): Mean motion 13.6722 → 13.6778
+- QIANFAN-194 (NORAD 69412): Mean motion 13.5103 → 13.4697
+- QIANFAN-200 (NORAD 69418): Mean motion 13.5103 → 13.4701
+- QIANFAN-201 (NORAD 69800): Mean motion 13.5361 → 13.4852
+- QIANFAN-202 (NORAD 69801): Mean motion 13.5080 → 13.5120
+- QIANFAN-207 (NORAD 69806): Mean motion 13.4660 → 13.4684
+- QIANFAN-214 (NORAD 69813): Mean motion 13.5461 → 13.5318
+- QIANFAN-235 (NORAD 69864): Mean motion 13.4919 → 13.4633
+- QIANFAN-253 (NORAD 101268): Mean motion 14.0824 → 14.0456
+- QIANFAN-257 (NORAD 101272): Mean motion 14.0807 → 14.0313
+- QIANFAN-259 (NORAD 101274): Mean motion 14.0777 → 14.0579
+- QIANFAN-260 (NORAD 101275): Mean motion 14.1180 → 14.1060
+- QIANFAN-266 (NORAD 101281): Mean motion 14.0872 → 14.0691
+- FENGYUN 1C DEB (NORAD 35128): Mean motion 14.4449 → 14.4462
+- FENGYUN 1C DEB (NORAD 35147): Mean motion 14.8372 → 14.8384
+- COSMOS 1743 (NORAD 16719): Mean motion 15.9403 → 15.9420
+- COSMOS 2251 DEB (NORAD 35043): Mean motion 14.9571 → 14.9585
+- COSMOS 2251 DEB (NORAD 36047): Mean motion 15.2012 → 15.2053
+- COSMOS 2251 DEB (NORAD 37487): Mean motion 15.0055 → 15.0088
+- COSMOS 1408 DEB (NORAD 50621): Mean motion 15.8796 → 15.8815
+- COSMOS 2591 (NORAD 65267): Mean motion 15.9647 → 15.9634
 
 Chinese Activity: 2591 objects tracked.
 - Yaogan: 255 objects (includes known debris and triplets).
@@ -28,18 +52,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5551
 
 Pull statistics:
-  YAOGAN             255 objects  (Space-Track, 0.4s)
+  YAOGAN             255 objects  (Space-Track, 0.3s)
   BEIDOU              56 objects  (Space-Track, 0.3s)
-  GAOFEN              45 objects  (Space-Track, 0.4s)
+  GAOFEN              45 objects  (Space-Track, 0.3s)
   QIANFAN            266 objects  (Space-Track, 0.3s)
   FENGYUN           1922 objects  (Space-Track, 0.5s)
-  HAIYANG             10 objects  (Space-Track, 0.4s)
+  HAIYANG             10 objects  (Space-Track, 0.3s)
   JILIN               23 objects  (Space-Track, 0.4s)
   TIANHUI             14 objects  (Space-Track, 0.3s)
   GLONASS            140 objects  (Space-Track, 0.3s)
-  COSMOS            2802 objects  (Space-Track, 0.7s)
-  KANOPUS              5 objects  (Space-Track, 0.4s)
-  RESURS               9 objects  (Space-Track, 0.5s)
+  COSMOS            2802 objects  (Space-Track, 0.5s)
+  KANOPUS              5 objects  (Space-Track, 0.3s)
+  RESURS               9 objects  (Space-Track, 0.3s)
   MALLIGYONG           1 objects  (Space-Track, 0.3s)
   KHAYYAM              1 objects  (Space-Track, 0.3s)
   SAFIR                2 objects  (Space-Track, 0.3s)
