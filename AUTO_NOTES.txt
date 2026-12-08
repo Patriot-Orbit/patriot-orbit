@@ -1,6 +1,28 @@
-Patriot Orbit Update — 2026-12-08 17:22 UTC
+Patriot Orbit Update — 2026-12-08 19:16 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- YAOGAN-35 03C (NORAD 53320): Mean motion 15.6101 → 15.6116
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0242 → 16.0265
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0242 → 16.0265
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0733 → 16.0765
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0733 → 16.0765
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9084 → 15.9095
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9084 → 15.9095
+- FENGYUN 1C DEB (NORAD 30106): Mean motion 15.8165 → 15.8620
+- FENGYUN 1C DEB (NORAD 30716): Mean motion 15.0096 → 15.0107
+- FENGYUN 1C DEB (NORAD 30857): Mean motion 14.6187 → 14.6229
+- FENGYUN 1C DEB (NORAD 32203): Mean motion 15.9580 → 15.9609
+- FENGYUN 1C DEB (NORAD 33679): Mean motion 15.2374 → 15.2404
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0242 → 16.0265
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0242 → 16.0265
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0733 → 16.0765
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0733 → 16.0765
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9084 → 15.9095
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9084 → 15.9095
+- COSMOS 1743 (NORAD 16719): Mean motion 15.9463 → 15.9487
+- COSMOS 1842 (NORAD 17911): Mean motion 15.6852 → 15.6863
+- COSMOS 2251 DEB (NORAD 34036): Mean motion 15.5245 → 15.5269
+- COSMOS 2251 DEB (NORAD 37316): Mean motion 15.1734 → 15.1753
 
 Chinese Activity: 2765 objects tracked.
 - Yaogan: 272 objects (includes known debris and triplets).
@@ -28,18 +50,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5808
 
 Pull statistics:
-  YAOGAN             272 objects  (CelesTrak, 4.7s)
-  BEIDOU              64 objects  (CelesTrak, 2.8s)
-  GAOFEN              63 objects  (CelesTrak, 2.8s)
+  YAOGAN             272 objects  (CelesTrak, 4.3s)
+  BEIDOU              64 objects  (CelesTrak, 2.9s)
+  GAOFEN              63 objects  (CelesTrak, 3.0s)
   QIANFAN            275 objects  (CelesTrak, 2.8s)
-  FENGYUN           2025 objects  (CelesTrak, 3.4s)
+  FENGYUN           2025 objects  (CelesTrak, 3.3s)
   HAIYANG             11 objects  (CelesTrak, 2.8s)
-  JILIN               41 objects  (CelesTrak, 2.8s)
-  TIANHUI             14 objects  (CelesTrak, 2.9s)
-  GLONASS            144 objects  (CelesTrak, 4.0s)
-  COSMOS            2881 objects  (CelesTrak, 3.4s)
-  KANOPUS              5 objects  (CelesTrak, 2.9s)
-  RESURS               9 objects  (CelesTrak, 2.8s)
-  MALLIGYONG           1 objects  (CelesTrak, 2.8s)
-  KHAYYAM              1 objects  (CelesTrak, 3.5s)
+  JILIN               41 objects  (CelesTrak, 3.3s)
+  TIANHUI             14 objects  (CelesTrak, 2.8s)
+  GLONASS            144 objects  (CelesTrak, 2.8s)
+  COSMOS            2881 objects  (CelesTrak, 3.0s)
+  KANOPUS              5 objects  (CelesTrak, 2.7s)
+  RESURS               9 objects  (CelesTrak, 2.9s)
+  MALLIGYONG           1 objects  (CelesTrak, 2.7s)
+  KHAYYAM              1 objects  (CelesTrak, 2.8s)
   SAFIR                2 objects  (CelesTrak, 2.8s)
