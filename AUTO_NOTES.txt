@@ -1,21 +1,21 @@
-Patriot Orbit Update — 2026-12-08 15:19 UTC
+Patriot Orbit Update — 2026-12-08 17:22 UTC
 
 No significant orbital changes detected this run.
 
-Chinese Activity: 2595 objects tracked.
-- Yaogan: 256 objects (includes known debris and triplets).
-- BEIDOU: 56 objects
-- FENGYUN: 1925 objects
-- GAOFEN: 45 objects
-- HAIYANG: 10 objects
-- JILIN: 23 objects
-- QIANFAN: 266 objects
+Chinese Activity: 2765 objects tracked.
+- Yaogan: 272 objects (includes known debris and triplets).
+- BEIDOU: 64 objects
+- FENGYUN: 2025 objects
+- GAOFEN: 63 objects
+- HAIYANG: 11 objects
+- JILIN: 41 objects
+- QIANFAN: 275 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 2964 objects tracked.
+Russian Activity: 3039 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2810 objects
-- GLONASS: 140 objects
+- COSMOS: 2881 objects
+- GLONASS: 144 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
 
@@ -25,21 +25,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5563
+Total objects in master file: 5808
 
 Pull statistics:
-  YAOGAN             256 objects  (Space-Track, 0.5s)
-  BEIDOU              56 objects  (Space-Track, 0.4s)
-  GAOFEN              45 objects  (Space-Track, 0.3s)
-  QIANFAN            266 objects  (Space-Track, 0.4s)
-  FENGYUN           1925 objects  (Space-Track, 0.5s)
-  HAIYANG             10 objects  (Space-Track, 0.4s)
-  JILIN               23 objects  (Space-Track, 0.3s)
-  TIANHUI             14 objects  (Space-Track, 0.3s)
-  GLONASS            140 objects  (Space-Track, 0.4s)
-  COSMOS            2810 objects  (Space-Track, 0.5s)
-  KANOPUS              5 objects  (Space-Track, 0.3s)
-  RESURS               9 objects  (Space-Track, 0.3s)
-  MALLIGYONG           1 objects  (Space-Track, 0.3s)
-  KHAYYAM              1 objects  (Space-Track, 0.4s)
-  SAFIR                2 objects  (Space-Track, 0.3s)
+  YAOGAN             272 objects  (CelesTrak, 4.7s)
+  BEIDOU              64 objects  (CelesTrak, 2.8s)
+  GAOFEN              63 objects  (CelesTrak, 2.8s)
+  QIANFAN            275 objects  (CelesTrak, 2.8s)
+  FENGYUN           2025 objects  (CelesTrak, 3.4s)
+  HAIYANG             11 objects  (CelesTrak, 2.8s)
+  JILIN               41 objects  (CelesTrak, 2.8s)
+  TIANHUI             14 objects  (CelesTrak, 2.9s)
+  GLONASS            144 objects  (CelesTrak, 4.0s)
+  COSMOS            2881 objects  (CelesTrak, 3.4s)
+  KANOPUS              5 objects  (CelesTrak, 2.9s)
+  RESURS               9 objects  (CelesTrak, 2.8s)
+  MALLIGYONG           1 objects  (CelesTrak, 2.8s)
+  KHAYYAM              1 objects  (CelesTrak, 3.5s)
+  SAFIR                2 objects  (CelesTrak, 2.8s)
