@@ -459,23 +459,22 @@
 
   <script>
     let allObjects = [];
-    let map = null;
-    let markers = [];
+    let map, markers = [];
 
     function toggleDark() {
       document.body.classList.toggle('light');
-      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
     }
-    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
 
     function isFresh(o) {
+      if (o.FRESH_EPOCH === 'True' || o.FRESH_EPOCH === true) return true;
       if (!o.EPOCH) return false;
       const epoch = new Date(o.EPOCH);
       return !isNaN(epoch) && (Date.now() - epoch) < 12 * 60 * 60 * 1000;
     }
 
     function formatNotes(text) {
-      const lines = text.split('\n');
+      if (!text) return 'No notes available yet.';
+      const lines = text.trim().split('\n');
       let html = '';
       let currentSection = '';
       lines.forEach(line => {
@@ -497,15 +496,13 @@
         } else if (line.includes('Activity:')) {
           if (currentSection) html += '</ul></div>';
           currentSection = line.replace(':', '');
-          html += `<div class="section"><div class="section-title">${line}</div><ul>`;
-        } else if (line.startsWith('-')) {
-          html += `<li>${line.slice(1).trim()}</li>`;
-        } else if (line.includes('Total objects') || line.includes('Pull statistics')) {
+          html += `<div class="section"><div class="section-title">${currentSection}</div><ul>`;
+        } else if (line.startsWith('- ')) {
+          html += `<li>${line.substring(2)}</li>`;
+        } else if (line.startsWith('Total objects')) {
           if (currentSection) html += '</ul></div>';
-          currentSection = '';
           html += `<div class="total">${line}</div>`;
-        } else {
-          html += `<div>${line}</div>`;
+          currentSection = '';
         }
       });
       if (currentSection) html += '</ul></div>';
@@ -557,7 +554,6 @@
         attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 18
       }).addTo(map);
-      // Optional dark overlay style via CSS filter if preferred
       plotSatellites();
     }
 
@@ -566,11 +562,11 @@
       markers.forEach(m => map.removeLayer(m));
       markers = [];
 
+      const now = new Date();
       allObjects.forEach(o => {
         if (!o.TLE_LINE1 || !o.TLE_LINE2) return;
         try {
           const satrec = satellite.twoline2satrec(o.TLE_LINE1, o.TLE_LINE2);
-          const now = new Date();
           const pv = satellite.propagate(satrec, now);
           if (!pv.position) return;
           const gmst = satellite.gstime(now);
@@ -597,7 +593,23 @@
       });
     }
 
-    function renderMajorMovements() {
+    async function renderMajorMovements() {
+      const el = document.getElementById('major-movements');
+      if (!el) return;
+
+      try {
+        const res = await fetch('major_movements_snippet.html');
+        if (res.ok) {
+          const html = await res.text();
+          if (html.trim()) {
+            el.innerHTML = html;
+            return;
+          }
+        }
+      } catch (e) {
+        // fall through to default
+      }
+
       const now = Date.now();
       const recent = allObjects.filter(o => {
         if (!o.EPOCH) return false;
@@ -605,8 +617,6 @@
         return !isNaN(epoch) && (now - epoch) < 24 * 60 * 60 * 1000;
       }).sort((a, b) => new Date(b.EPOCH) - new Date(a.EPOCH));
 
-      const el = document.getElementById('major-movements');
-      if (!el) return;
       if (recent.length === 0) {
         el.innerHTML = '<div class="section-title">No major movements detected in the last 24 hours.</div>';
         return;
@@ -626,16 +636,20 @@
     function renderTable(objects) {
       const tbody = document.getElementById('table-body');
       if (!tbody) return;
-      tbody.innerHTML = objects.slice(0, 100).map(o => `
-        <tr class="${isFresh(o) ? 'fresh-epoch' : ''}">
-          <td>${o.OBJECT_NAME || ''}${isFresh(o) ? '<span class="fresh-badge">FRESH</span>' : ''}</td>
-          <td>${o.NORAD_CAT_ID || ''}</td>
-          <td class="country-${o.COUNTRY_CODE || ''}">${o.COUNTRY_CODE || ''}</td>
-          <td>${o.CONSTELLATION || ''}</td>
-          <td>${(o.EPOCH || '').slice(0, 16)}</td>
-          <td>${o.INCLINATION || ''}</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = objects.slice(0, 100).map(o => {
+        const fresh = isFresh(o);
+        const badge = fresh ? '<span class="fresh-badge">fresh</span>' : '';
+        return `
+          <tr class="${fresh ? 'fresh-epoch' : ''}">
+            <td>${o.OBJECT_NAME || ''}${badge}</td>
+            <td>${o.NORAD_CAT_ID || ''}</td>
+            <td class="country-${o.COUNTRY_CODE || ''}">${o.COUNTRY_CODE || ''}</td>
+            <td>${o.CONSTELLATION || ''}</td>
+            <td>${(o.EPOCH || '').slice(0, 16)}</td>
+            <td>${o.INCLINATION || ''}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function filterTable() {
@@ -652,10 +666,25 @@
       renderTable(filtered);
     }
 
+    function saveFilters() {
+      const country = document.getElementById('country').value;
+      const constel = document.getElementById('constellation').value;
+      localStorage.setItem('patriotFilters', JSON.stringify({ country, constel }));
+    }
+
+    function restoreFilters() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('patriotFilters') || '{}');
+        if (saved.country) document.getElementById('country').value = saved.country;
+        if (saved.constel) document.getElementById('constellation').value = saved.constel;
+      } catch (e) {}
+    }
+
     function loadConstellations() {
       const constels = [...new Set(allObjects.map(o => o.CONSTELLATION).filter(Boolean))].sort();
       const select = document.getElementById('constellation');
       if (!select) return;
+      const current = select.value;
       select.innerHTML = '<option value="">All Constellations</option>';
       constels.forEach(c => {
         const opt = document.createElement('option');
@@ -663,20 +692,7 @@
         opt.textContent = c;
         select.appendChild(opt);
       });
-    }
-
-    function saveFilters() {
-      const country = document.getElementById('country').value;
-      const constel = document.getElementById('constellation').value;
-      localStorage.setItem('filters', JSON.stringify({ country, constel }));
-    }
-
-    function restoreFilters() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('filters') || '{}');
-        if (saved.country) document.getElementById('country').value = saved.country;
-        if (saved.constel) document.getElementById('constellation').value = saved.constel;
-      } catch (e) {}
+      if (current) select.value = current;
     }
 
     function checkHighlights() {
