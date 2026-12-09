@@ -1,14 +1,15 @@
-Patriot Orbit Update — 2026-12-09 01:53 UTC
+Patriot Orbit Update — 2026-12-09 03:31 UTC
 
 No significant orbital changes detected this run.
 
-Chinese Activity: 2489 objects tracked.
+Chinese Activity: 2764 objects tracked.
 - Yaogan: 271 objects (includes known debris and triplets).
 - BEIDOU: 64 objects
 - FENGYUN: 2025 objects
 - GAOFEN: 63 objects
 - HAIYANG: 11 objects
 - JILIN: 41 objects
+- QIANFAN: 275 objects
 - TIANHUI: 14 objects
 
 Russian Activity: 3038 objects tracked.
@@ -24,20 +25,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5531
+Total objects in master file: 5806
 
 Pull statistics:
-  YAOGAN             271 objects  (CelesTrak, 19.6s)
-  BEIDOU              64 objects  (CelesTrak, 29.8s)
-  GAOFEN              63 objects  (CelesTrak, 7.0s)
-  FENGYUN           2025 objects  (CelesTrak, 8.6s)
-  HAIYANG             11 objects  (CelesTrak, 7.0s)
-  JILIN               41 objects  (CelesTrak, 5.1s)
-  TIANHUI             14 objects  (CelesTrak, 3.3s)
-  GLONASS            144 objects  (CelesTrak, 3.8s)
-  COSMOS            2880 objects  (CelesTrak, 4.8s)
-  KANOPUS              5 objects  (CelesTrak, 3.2s)
-  RESURS               9 objects  (CelesTrak, 10.0s)
-  MALLIGYONG           1 objects  (CelesTrak, 3.5s)
-  KHAYYAM              1 objects  (CelesTrak, 16.6s)
-  SAFIR                2 objects  (CelesTrak, 12.6s)
+  YAOGAN             271 objects  (CelesTrak, 2.9s)
+  BEIDOU              64 objects  (CelesTrak, 3.1s)
+  GAOFEN              63 objects  (CelesTrak, 4.9s)
+  QIANFAN            275 objects  (CelesTrak, 3.2s)
+  FENGYUN           2025 objects  (CelesTrak, 10.0s)
+  HAIYANG             11 objects  (CelesTrak, 3.2s)
+  JILIN               41 objects  (CelesTrak, 2.8s)
+  TIANHUI             14 objects  (CelesTrak, 3.5s)
+  GLONASS            144 objects  (CelesTrak, 4.5s)
+  COSMOS            2880 objects  (CelesTrak, 2.9s)
+  KANOPUS              5 objects  (CelesTrak, 2.7s)
+  RESURS               9 objects  (CelesTrak, 2.7s)
+  MALLIGYONG           1 objects  (CelesTrak, 2.9s)
+  KHAYYAM              1 objects  (CelesTrak, 2.9s)
+  SAFIR                2 objects  (CelesTrak, 2.7s)
