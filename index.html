@@ -229,20 +229,21 @@
     tr:hover { background: rgba(255,255,255,0.05); }
     body.light tr:hover { background: #f8fafc; }
     tr.fresh-epoch {
-      background: rgba(63, 185, 80, 0.12);
+      background: rgba(63, 185, 80, 0.22);
     }
     body.light tr.fresh-epoch {
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.18);
     }
     .fresh-badge {
       display: inline-block;
-      background: #3fb950;
+      background: #22c55e;
       color: white;
       font-size: 11px;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 10px;
       margin-left: 6px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .country-PRC { color: #f87171; font-weight: 600; }
     .country-CIS { color: #60a5fa; font-weight: 600; }
@@ -303,8 +304,8 @@
     body.light .socials a { color: #64748b; }
     body.light .socials a:hover { color: #1e40af; }
     .highlight {
-      background: rgba(185, 28, 28, 0.15);
-      border-left: 3px solid #b91c1c;
+      background: rgba(34, 197, 94, 0.15);
+      border-left: 3px solid #22c55e;
       padding: 10px 14px;
       margin-bottom: 16px;
       border-radius: 6px;
@@ -348,6 +349,16 @@
       gap: 8px;
     }
     body.light .watchlist-item { background: #f1f5f9; }
+    .popup-content {
+      font-size: 13px;
+      line-height: 1.4;
+      min-width: 180px;
+    }
+    .popup-content strong { font-size: 14px; }
+    .error-msg {
+      color: #f87171;
+      font-size: 14px;
+    }
     @media (max-width: 640px) {
       .stats { flex-direction: column; }
       .stat { min-width: 0; }
@@ -355,6 +366,8 @@
       .dark-toggle { position: static; margin-bottom: 12px; }
       .controls { flex-direction: column; }
       #map { height: 320px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px 10px; }
     }
   </style>
 </head>
@@ -394,22 +407,24 @@
       </div>
     </div>
 
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="num">—</div><div class="label">Loading…</div></div>
+    </div>
 
     <h2>Live Positions</h2>
     <div id="map"></div>
 
     <h2>Major Movements</h2>
-    <div class="major-movements" id="major-movements">Loading major movements...</div>
+    <div class="major-movements" id="major-movements">Loading major movements…</div>
 
     <h2>Latest Activity Notes</h2>
-    <div class="notes" id="notes">Loading latest notes...</div>
+    <div class="notes" id="notes">Loading latest notes…</div>
 
     <div id="highlight" class="highlight" style="display:none;"></div>
 
     <h2>Tracked Objects</h2>
     <div class="controls">
-      <input type="text" id="search" placeholder="Search name or NORAD..." oninput="filterTable()">
+      <input type="text" id="search" placeholder="Search name or NORAD..." oninput="filterTable(); saveFilters();">
       <select id="country" onchange="filterTable(); saveFilters();">
         <option value="">All Countries</option>
         <option value="PRC">China (PRC)</option>
@@ -433,7 +448,9 @@
             <th>Inclination</th>
           </tr>
         </thead>
-        <tbody id="table-body"></tbody>
+        <tbody id="table-body">
+          <tr><td colspan="6" style="text-align:center; color:#9ca3af;">Loading objects…</td></tr>
+        </tbody>
       </table>
     </div>
 
@@ -443,7 +460,7 @@
     <div class="about">
       Patriot Orbit is an open-source space domain awareness project that automatically tracks and summarizes public TLE data on adversary satellite activity. It updates regularly with notes on Chinese, Russian, North Korean, and Iranian objects, including debris, fresh epochs, and constellation activity.
       <br><br>
-      Positions are derived from public TLEs (Space-Track and CelesTrak) and do not include covariance. Typical position uncertainty is kilometer-scale and grows with time since epoch. Alerts and notes are for activity awareness, not operational SSA or collision avoidance.
+      Positions are derived from public TLEs (Space-Track and CelesTrak) and do not include covariance. Typical position uncertainty is kilometer-scale and grows with time since epoch. Alerts and notes are for activity awareness, not operational SSA or collision avoidance. The map shows sub-satellite points (ground tracks).
     </div>
   </main>
 
@@ -466,7 +483,7 @@
     }
 
     function isFresh(o) {
-      if (o.FRESH_EPOCH === 'True' || o.FRESH_EPOCH === true) return true;
+      if (o.FRESH_EPOCH === 'True' || o.FRESH_EPOCH === true || o.FRESH_EPOCH === 'true') return true;
       if (!o.EPOCH) return false;
       const epoch = new Date(o.EPOCH);
       return !isNaN(epoch) && (Date.now() - epoch) < 12 * 60 * 60 * 1000;
@@ -573,6 +590,7 @@
           const geo = satellite.eciToGeodetic(pv.position, gmst);
           const lat = satellite.degreesLat(geo.latitude);
           const lon = satellite.degreesLong(geo.longitude);
+          const alt = geo.height;
 
           let color = '#8b949e';
           if (o.COUNTRY_CODE === 'PRC') color = '#f87171';
@@ -580,14 +598,25 @@
           else if (o.COUNTRY_CODE === 'NKOR') color = '#fbbf24';
           else if (o.COUNTRY_CODE === 'IRAN') color = '#34d399';
 
-          const radius = isFresh(o) ? 6 : 3.5;
+          const radius = isFresh(o) ? 7 : 3.5;
+          const popupHtml = `
+            <div class="popup-content">
+              <strong>${o.OBJECT_NAME || 'Unknown'}</strong><br>
+              NORAD ${o.NORAD_CAT_ID || '—'}<br>
+              ${o.CONSTELLATION || ''} · <span class="country-${o.COUNTRY_CODE || ''}">${o.COUNTRY_CODE || ''}</span><br>
+              Inclination: ${o.INCLINATION || '—'}°<br>
+              Alt: ${alt.toFixed(1)} km<br>
+              <span style="font-size:12px; color:#9ca3af;">Sub-satellite point</span>
+            </div>
+          `;
+
           const marker = L.circleMarker([lat, lon], {
             radius,
             color,
             fillColor: color,
-            fillOpacity: 0.8,
+            fillOpacity: 0.85,
             weight: 1
-          }).addTo(map).bindPopup(`<b>${o.OBJECT_NAME || ''}</b><br>NORAD ${o.NORAD_CAT_ID || ''}<br>${o.CONSTELLATION || ''} · ${o.COUNTRY_CODE || ''}`);
+          }).addTo(map).bindPopup(popupHtml);
           markers.push(marker);
         } catch (e) {}
       });
@@ -607,7 +636,7 @@
           }
         }
       } catch (e) {
-        // fall through to default
+        // fall through
       }
 
       const now = Date.now();
@@ -636,9 +665,13 @@
     function renderTable(objects) {
       const tbody = document.getElementById('table-body');
       if (!tbody) return;
+      if (objects.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#9ca3af;">No matching objects</td></tr>';
+        return;
+      }
       tbody.innerHTML = objects.slice(0, 100).map(o => {
         const fresh = isFresh(o);
-        const badge = fresh ? '<span class="fresh-badge">fresh</span>' : '';
+        const badge = fresh ? '<span class="fresh-badge">FRESH</span>' : '';
         return `
           <tr class="${fresh ? 'fresh-epoch' : ''}">
             <td>${o.OBJECT_NAME || ''}${badge}</td>
@@ -667,14 +700,16 @@
     }
 
     function saveFilters() {
+      const search = document.getElementById('search').value;
       const country = document.getElementById('country').value;
       const constel = document.getElementById('constellation').value;
-      localStorage.setItem('patriotFilters', JSON.stringify({ country, constel }));
+      localStorage.setItem('patriotFilters', JSON.stringify({ search, country, constel }));
     }
 
     function restoreFilters() {
       try {
         const saved = JSON.parse(localStorage.getItem('patriotFilters') || '{}');
+        if (saved.search) document.getElementById('search').value = saved.search;
         if (saved.country) document.getElementById('country').value = saved.country;
         if (saved.constel) document.getElementById('constellation').value = saved.constel;
       } catch (e) {}
@@ -820,17 +855,25 @@
     }
 
     async function loadData() {
+      const notesEl = document.getElementById('notes');
+      const movEl = document.getElementById('major-movements');
+      const lastEl = document.getElementById('last-updated');
+
       try {
         const notesRes = await fetch('AUTO_NOTES.txt');
-        if (!notesRes.ok) throw new Error('Notes ' + notesRes.status);
+        if (!notesRes.ok) throw new Error('Notes fetch failed (' + notesRes.status + ')');
         const notesText = await notesRes.text();
-        const notesEl = document.getElementById('notes');
         if (notesEl) notesEl.innerHTML = formatNotes(notesText);
 
         const csvRes = await fetch('MASTER_ALL_SPACE_OBJECTS.csv');
-        if (!csvRes.ok) throw new Error('CSV ' + csvRes.status);
+        if (!csvRes.ok) throw new Error('CSV fetch failed (' + csvRes.status + ')');
         const csvText = await csvRes.text();
         allObjects = parseCSV(csvText);
+
+        if (allObjects.length === 0) {
+          if (notesEl) notesEl.innerHTML += '<div class="error-msg">CSV loaded but contained no objects.</div>';
+        }
+
         renderStats();
         await renderMajorMovements();
         loadConstellations();
@@ -838,12 +881,17 @@
         filterTable();
         checkHighlights();
         initMap();
+
+        if (lastEl && lastEl.textContent.includes('Loading')) {
+          lastEl.textContent = 'Data loaded';
+        }
       } catch (e) {
         console.error(e);
-        const notesEl = document.getElementById('notes');
-        if (notesEl) notesEl.textContent = 'Failed to load data: ' + e.message;
-        const movEl = document.getElementById('major-movements');
-        if (movEl) movEl.textContent = 'Failed to load major movements.';
+        if (notesEl) notesEl.innerHTML = `<div class="error-msg">Failed to load data: ${e.message}</div>`;
+        if (movEl) movEl.innerHTML = '<div class="error-msg">Failed to load major movements.</div>';
+        const tbody = document.getElementById('table-body');
+        if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#f87171;">Failed to load objects</td></tr>';
+        if (lastEl) lastEl.textContent = 'Data unavailable';
       }
     }
 
