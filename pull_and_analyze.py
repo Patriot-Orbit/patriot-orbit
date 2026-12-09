@@ -38,11 +38,7 @@ CONSTELLATIONS = [
     '~~NOOR~~', '~~KHAYYAM~~', '~~SAFIR~~'
 ]
 
-WATCHLIST_NORADS = [
-    # Add specific NORAD IDs here if desired
-    # '25544',
-    # '63230',
-]
+WATCHLIST_NORADS = []
 
 COUNTRY_MAP = {
     'YAOGAN': 'PRC', 'BEIDOU': 'PRC', 'GAOFEN': 'PRC', 'QIANFAN': 'PRC',
@@ -67,23 +63,19 @@ MEAN_MOTION_THRESHOLD = 0.001
 # UTILITIES
 # =============================================================================
 def rate_limit_sleep(seconds=3.0):
-    """Respect rate limits on both Space-Track and CelesTrak."""
     time.sleep(seconds)
 
 def safe_numeric(df: pd.DataFrame, columns: list) -> pd.DataFrame:
-    """Convert listed columns to numeric where they exist."""
     for col in columns:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors='coerce')
     return df
 
 def log(msg: str):
-    """Simple timestamped log line."""
     ts = datetime.utcnow().strftime('%H:%M:%S')
     print(f"[{ts}] {msg}")
 
 def describe_change(name, norad, param, old, new, unit=""):
-    """Generate plain-English description of a change."""
     delta = new - old
     direction = "increased" if delta > 0 else "decreased"
     abs_delta = abs(delta)
@@ -92,34 +84,45 @@ def describe_change(name, norad, param, old, new, unit=""):
         f"({old:.4f}{unit} → {new:.4f}{unit})"
     )
 
-def fill_missing_tles(df: pd.DataFrame) -> pd.DataFrame:
-    """If TLE lines are blank, fill them from CelesTrak TLE endpoint (rate-limited)."""
-    if 'TLE_LINE1' not in df.columns:
-        df['TLE_LINE1'] = ''
-    if 'TLE_LINE2' not in df.columns:
-        df['TLE_LINE2'] = ''
-
-    missing = df[(df['TLE_LINE1'].fillna('') == '') | (df['TLE_LINE2'].fillna('') == '')]
-    if missing.empty:
-        return df
-
-    log(f"Filling missing TLE lines for {len(missing)} objects via CelesTrak...")
-    for idx, row in missing.iterrows():
-        norad = str(row.get('NORAD_CAT_ID', '')).strip()
-        if not norad:
-            continue
-        name, l1, l2 = fetch_celestrak_tle_by_norad(norad)
-        if l1:
-            df.at[idx, 'TLE_LINE1'] = l1
-            df.at[idx, 'TLE_LINE2'] = l2 or ''
-        rate_limit_sleep(0.6)
-    return df
+def parse_tle_text(tle_text: str) -> list:
+    """Turn a block of TLE text into a list of dicts with TLE_LINE1/2."""
+    lines = [ln.strip() for ln in tle_text.splitlines() if ln.strip()]
+    records = []
+    i = 0
+    while i + 2 < len(lines):
+        name = lines[i]
+        l1 = lines[i+1]
+        l2 = lines[i+2]
+        if l1.startswith('1 ') and l2.startswith('2 '):
+            norad = l1[2:7].strip()
+            records.append({
+                'OBJECT_NAME': name,
+                'NORAD_CAT_ID': norad,
+                'TLE_LINE1': l1,
+                'TLE_LINE2': l2,
+            })
+            i += 3
+        else:
+            i += 1
+    return records
 
 # =============================================================================
 # DATA FETCHERS
 # =============================================================================
+def fetch_celestrak_tle(name: str) -> list:
+    """Fetch full TLE block from CelesTrak for a constellation."""
+    clean = name.replace('~~', '')
+    url = 'https://celestrak.org/NORAD/elements/gp.php'
+    params = {'NAME': clean, 'FORMAT': 'tle'}
+    try:
+        r = requests.get(url, params=params, headers=CELESTRAK_HEADERS, timeout=90)
+        r.raise_for_status()
+        return parse_tle_text(r.text)
+    except Exception as e:
+        log(f"CelesTrak TLE failed for {clean}: {e}")
+        return []
+
 def fetch_celestrak_json(name: str) -> list:
-    """Fetch GP JSON from CelesTrak for a constellation name (without ~~)."""
     clean = name.replace('~~', '')
     url = 'https://celestrak.org/NORAD/elements/gp.php'
     params = {'NAME': clean, 'FORMAT': 'json'}
@@ -127,15 +130,12 @@ def fetch_celestrak_json(name: str) -> list:
         r = requests.get(url, params=params, headers=CELESTRAK_HEADERS, timeout=60)
         r.raise_for_status()
         data = r.json()
-        if isinstance(data, list):
-            return data
-        return []
+        return data if isinstance(data, list) else []
     except Exception as e:
         log(f"CelesTrak JSON failed for {clean}: {e}")
         return []
 
 def fetch_celestrak_tle_by_norad(norad: str) -> tuple:
-    """Return (name, line1, line2) or (None, None, None)."""
     url = 'https://celestrak.org/NORAD/elements/gp.php'
     try:
         r = requests.get(url, params={'CATNR': norad, 'FORMAT': 'tle'},
@@ -177,11 +177,9 @@ pull_stats = []
 
 log("Starting hourly-compliant pull...")
 
-# Initialize Space-Track client (or fall back)
 st = None
 try:
     st = SpaceTrackClient(IDENTITY, PASSWORD)
-    # Quick health check
     _ = st.gp(norad_cat_id='25544', format='json')
     log("Space-Track connection successful")
 except Exception as e:
@@ -194,7 +192,7 @@ for raw_name in CONSTELLATIONS:
     source = None
     start = time.time()
 
-    # Prefer Space-Track
+    # Prefer Space-Track JSON (includes TLE lines)
     if st is not None:
         try:
             data = st.gp(
@@ -210,13 +208,19 @@ for raw_name in CONSTELLATIONS:
         except Exception as e:
             log(f"Space-Track error on {clean_name}: {e}")
 
-    # CelesTrak fallback
+    # CelesTrak TLE fallback (one request for the whole constellation)
     if df is None or df.empty:
-        sats = fetch_celestrak_json(raw_name)
-        if sats:
-            df = pd.DataFrame(sats)
-            source = 'CelesTrak'
-        rate_limit_sleep(2.5)
+        tle_records = fetch_celestrak_tle(raw_name)
+        if tle_records:
+            df = pd.DataFrame(tle_records)
+            source = 'CelesTrak-TLE'
+        else:
+            # last resort: JSON
+            sats = fetch_celestrak_json(raw_name)
+            if sats:
+                df = pd.DataFrame(sats)
+                source = 'CelesTrak-JSON'
+        rate_limit_sleep(2.0)
 
     if df is not None and not df.empty:
         df['CONSTELLATION'] = clean_name
@@ -225,25 +229,19 @@ for raw_name in CONSTELLATIONS:
         if not df.empty:
             if 'NORAD_CAT_ID' in df.columns:
                 df['NORAD_CAT_ID'] = df['NORAD_CAT_ID'].astype(str)
-
-            # Guarantee TLE columns exist
             if 'TLE_LINE1' not in df.columns:
                 df['TLE_LINE1'] = ''
             if 'TLE_LINE2' not in df.columns:
                 df['TLE_LINE2'] = ''
-
-            # Fill any missing TLE lines
-            df = fill_missing_tles(df)
-
             all_dfs.append(df)
             elapsed = time.time() - start
             pull_stats.append((clean_name, len(df), source, elapsed))
-            log(f"Pulled {len(df):>5}  {clean_name:<16}  via {source:<12}  ({elapsed:.1f}s)")
+            log(f"Pulled {len(df):>5}  {clean_name:<16}  via {source:<14}  ({elapsed:.1f}s)")
 
     rate_limit_sleep(1.5)
 
 # =============================================================================
-# WATCHLIST (optional specific NORADs)
+# WATCHLIST
 # =============================================================================
 if WATCHLIST_NORADS:
     log("Processing watchlist...")
@@ -306,7 +304,6 @@ if all_dfs:
     master = master[master['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
     master = safe_numeric(master, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
 
-    # Add fresh-epoch flag (last 12 hours) for frontend highlighting
     if 'EPOCH' in master.columns:
         master['EPOCH_DT'] = pd.to_datetime(master['EPOCH'], errors='coerce', utc=True)
         cutoff = pd.Timestamp.utcnow() - pd.Timedelta(hours=12)
@@ -315,7 +312,6 @@ if all_dfs:
     else:
         master['FRESH_EPOCH'] = False
 
-    # Final guarantee TLE columns exist
     if 'TLE_LINE1' not in master.columns:
         master['TLE_LINE1'] = ''
     if 'TLE_LINE2' not in master.columns:
@@ -337,7 +333,6 @@ if all_dfs:
                 suffixes=('', '_prev')
             )
 
-            # Inclination shifts
             if 'INCLINATION_prev' in merged.columns:
                 mask = (merged['INCLINATION'] - merged['INCLINATION_prev']).abs() > INCLINATION_THRESHOLD
                 for _, row in merged[mask].iterrows():
@@ -353,7 +348,6 @@ if all_dfs:
                         changes.append(desc)
                         html_changes.append(desc[2:])
 
-            # Mean motion shifts
             if 'MEAN_MOTION_prev' in merged.columns:
                 mask = (merged['MEAN_MOTION'] - merged['MEAN_MOTION_prev']).abs() > MEAN_MOTION_THRESHOLD
                 for _, row in merged[mask].iterrows():
@@ -372,12 +366,10 @@ if all_dfs:
         except Exception as e:
             log(f"Change detection error (continuing): {e}")
 
-    # Persist snapshots
     master.to_csv(PREV_SNAPSHOT, index=False)
     master.to_csv(MASTER_CSV, index=False)
     log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT} (with TLE lines)")
 
-    # Build notes content
     if changes:
         notes.append("Significant Orbital Changes Detected:")
         notes.extend(changes[:25])
@@ -388,7 +380,6 @@ if all_dfs:
         notes.append("No significant orbital changes detected this run.")
         notes.append("")
 
-    # Country / constellation summaries
     china = master[master['COUNTRY_CODE'] == 'PRC']
     notes.append(f"Chinese Activity: {len(china)} objects tracked.")
     if not china.empty:
@@ -431,12 +422,10 @@ else:
     notes.append("No data pulled this run (both Space-Track and CelesTrak failed).")
     log("WARNING: No data retrieved from either source.")
 
-# Write notes
 with open(NOTES_FILE, 'w') as f:
     f.write('\n'.join(notes))
 log(f"Wrote {NOTES_FILE}")
 
-# Optional: simple HTML snippet for the site (major movements)
 if html_changes:
     html_lines = ['<ul class="movements">']
     for c in html_changes[:15]:
