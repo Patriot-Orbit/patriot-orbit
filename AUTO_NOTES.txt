@@ -1,6 +1,32 @@
-Patriot Orbit Update — 2026-12-08 23:13 UTC
+Patriot Orbit Update — 2026-12-09 00:13 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0279 → 16.0310
+- JILIN-1 GAOFEN 3F (NORAD 46458): Mean motion 16.0279 → 16.0310
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0772 → 16.0804
+- JILIN-1 GAOFEN 03D08 (NORAD 54251): Mean motion 16.0772 → 16.0804
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9098 → 15.9108
+- JILIN-1 GAOFEN 03D51 (NORAD 54252): Mean motion 15.9098 → 15.9108
+- QIANFAN-1 (NORAD 60379): Mean motion 13.6491 → 13.6176
+- QIANFAN-11 (NORAD 60389): Mean motion 13.7490 → 13.7324
+- QIANFAN-13 (NORAD 60391): Mean motion 13.6943 → 13.6729
+- QIANFAN-38 (NORAD 62239): Mean motion 13.7856 → 13.7605
+- QIANFAN-153 (NORAD 69112): Mean motion 13.5105 → 13.4800
+- QIANFAN-194 (NORAD 69412): Mean motion 13.4732 → 13.4702
+- QIANFAN-200 (NORAD 69418): Mean motion 13.4692 → 13.4813
+- QIANFAN-202 (NORAD 69801): Mean motion 13.5102 → 13.4819
+- QIANFAN-205 (NORAD 69804): Mean motion 13.5103 → 13.4694
+- QIANFAN-206 (NORAD 69805): Mean motion 13.5394 → 13.5045
+- QIANFAN-209 (NORAD 69808): Mean motion 13.5089 → 13.4819
+- QIANFAN-213 (NORAD 69812): Mean motion 13.5101 → 13.4814
+- QIANFAN-214 (NORAD 69813): Mean motion 13.5572 → 13.5179
+- QIANFAN-215 (NORAD 69814): Mean motion 13.7170 → 13.6866
+- QIANFAN-235 (NORAD 69864): Mean motion 13.5103 → 13.4886
+- FENGYUN 1C DEB (NORAD 30106): Mean motion 15.8620 → 15.8655
+- FENGYUN 1C DEB (NORAD 30290): Mean motion 15.0934 → 15.0964
+- FENGYUN 1C DEB (NORAD 31202): Mean motion 14.8992 → 14.9002
+- FENGYUN 1C DEB (NORAD 31630): Mean motion 15.2021 → 15.2062
+- ...and 13 more changes
 
 Chinese Activity: 2764 objects tracked.
 - Yaogan: 271 objects (includes known debris and triplets).
@@ -12,9 +38,9 @@ Chinese Activity: 2764 objects tracked.
 - QIANFAN: 275 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 3039 objects tracked.
+Russian Activity: 3038 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2881 objects
+- COSMOS: 2880 objects
 - GLONASS: 144 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -25,21 +51,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5807
+Total objects in master file: 5806
 
 Pull statistics:
-  YAOGAN             271 objects  (CelesTrak, 2.7s)
-  BEIDOU              64 objects  (CelesTrak, 2.7s)
-  GAOFEN              63 objects  (CelesTrak, 2.6s)
-  QIANFAN            275 objects  (CelesTrak, 2.8s)
-  FENGYUN           2025 objects  (CelesTrak, 3.0s)
-  HAIYANG             11 objects  (CelesTrak, 2.6s)
-  JILIN               41 objects  (CelesTrak, 2.7s)
-  TIANHUI             14 objects  (CelesTrak, 3.5s)
-  GLONASS            144 objects  (CelesTrak, 2.6s)
-  COSMOS            2881 objects  (CelesTrak, 3.3s)
-  KANOPUS              5 objects  (CelesTrak, 2.7s)
-  RESURS               9 objects  (CelesTrak, 3.3s)
-  MALLIGYONG           1 objects  (CelesTrak, 2.6s)
-  KHAYYAM              1 objects  (CelesTrak, 2.6s)
-  SAFIR                2 objects  (CelesTrak, 2.7s)
+  YAOGAN             271 objects  (CelesTrak, 3.1s)
+  BEIDOU              64 objects  (CelesTrak, 3.0s)
+  GAOFEN              63 objects  (CelesTrak, 2.9s)
+  QIANFAN            275 objects  (CelesTrak, 2.9s)
+  FENGYUN           2025 objects  (CelesTrak, 3.1s)
+  HAIYANG             11 objects  (CelesTrak, 4.1s)
+  JILIN               41 objects  (CelesTrak, 2.9s)
+  TIANHUI             14 objects  (CelesTrak, 3.1s)
+  GLONASS            144 objects  (CelesTrak, 3.0s)
+  COSMOS            2880 objects  (CelesTrak, 3.1s)
+  KANOPUS              5 objects  (CelesTrak, 2.9s)
+  RESURS               9 objects  (CelesTrak, 3.1s)
+  MALLIGYONG           1 objects  (CelesTrak, 2.9s)
+  KHAYYAM              1 objects  (CelesTrak, 2.8s)
+  SAFIR                2 objects  (CelesTrak, 2.9s)
