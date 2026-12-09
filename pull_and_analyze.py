@@ -82,6 +82,16 @@ def log(msg: str):
     ts = datetime.utcnow().strftime('%H:%M:%S')
     print(f"[{ts}] {msg}")
 
+def describe_change(name, norad, param, old, new, unit=""):
+    """Generate plain-English description of a change."""
+    delta = new - old
+    direction = "increased" if delta > 0 else "decreased"
+    abs_delta = abs(delta)
+    return (
+        f"- {name} (NORAD {norad}): {param} {direction} by {abs_delta:.4f}{unit} "
+        f"({old:.4f}{unit} → {new:.4f}{unit})"
+    )
+
 # =============================================================================
 # DATA FETCHERS
 # =============================================================================
@@ -255,16 +265,26 @@ now_str = datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')
 notes.append(f"Patriot Orbit Update — {now_str}")
 notes.append("")
 
+changes = []
+html_changes = []
+
 if all_dfs:
     master = pd.concat(all_dfs, ignore_index=True)
     master = master[master['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
     master = safe_numeric(master, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
 
+    # Add fresh-epoch flag (last 12 hours) for frontend highlighting
+    if 'EPOCH' in master.columns:
+        master['EPOCH_DT'] = pd.to_datetime(master['EPOCH'], errors='coerce', utc=True)
+        cutoff = datetime.utcnow() - pd.Timedelta(hours=12)
+        master['FRESH_EPOCH'] = master['EPOCH_DT'] >= cutoff
+        master = master.drop(columns=['EPOCH_DT'])
+    else:
+        master['FRESH_EPOCH'] = False
+
     log(f"Master dataframe assembled: {len(master)} objects")
 
-    changes = []
     if previous is not None and not previous.empty and 'NORAD_CAT_ID' in previous.columns:
-        # Only use columns that actually exist in the previous snapshot
         prev_cols = ['NORAD_CAT_ID']
         for col in ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS']:
             if col in previous.columns:
@@ -283,20 +303,31 @@ if all_dfs:
                 mask = (merged['INCLINATION'] - merged['INCLINATION_prev']).abs() > INCLINATION_THRESHOLD
                 for _, row in merged[mask].iterrows():
                     if pd.notna(row['INCLINATION']) and pd.notna(row['INCLINATION_prev']):
-                        changes.append(
-                            f"- {row.get('OBJECT_NAME', 'UNK')} (NORAD {row['NORAD_CAT_ID']}): "
-                            f"Inclination {row['INCLINATION_prev']:.2f}° → {row['INCLINATION']:.2f}°"
+                        desc = describe_change(
+                            row.get('OBJECT_NAME', 'UNK'),
+                            row['NORAD_CAT_ID'],
+                            "Inclination",
+                            row['INCLINATION_prev'],
+                            row['INCLINATION'],
+                            "°"
                         )
+                        changes.append(desc)
+                        html_changes.append(desc[2:])
 
             # Mean motion shifts
             if 'MEAN_MOTION_prev' in merged.columns:
                 mask = (merged['MEAN_MOTION'] - merged['MEAN_MOTION_prev']).abs() > MEAN_MOTION_THRESHOLD
                 for _, row in merged[mask].iterrows():
                     if pd.notna(row['MEAN_MOTION']) and pd.notna(row['MEAN_MOTION_prev']):
-                        changes.append(
-                            f"- {row.get('OBJECT_NAME', 'UNK')} (NORAD {row['NORAD_CAT_ID']}): "
-                            f"Mean motion {row['MEAN_MOTION_prev']:.4f} → {row['MEAN_MOTION']:.4f}"
+                        desc = describe_change(
+                            row.get('OBJECT_NAME', 'UNK'),
+                            row['NORAD_CAT_ID'],
+                            "Mean motion",
+                            row['MEAN_MOTION_prev'],
+                            row['MEAN_MOTION']
                         )
+                        changes.append(desc)
+                        html_changes.append(desc[2:])
 
             log(f"Change detection complete: {len(changes)} significant shifts found")
         except Exception as e:
@@ -367,12 +398,12 @@ with open(NOTES_FILE, 'w') as f:
 log(f"Wrote {NOTES_FILE}")
 
 # Optional: simple HTML snippet for the site (major movements)
-if changes:
+if html_changes:
     html_lines = ['<ul class="movements">']
-    for c in changes[:15]:
-        html_lines.append(f"  <li>{c[2:]}</li>")
-    if len(changes) > 15:
-        html_lines.append(f"  <li>...and {len(changes) - 15} more</li>")
+    for c in html_changes[:15]:
+        html_lines.append(f"  <li>{c}</li>")
+    if len(html_changes) > 15:
+        html_lines.append(f"  <li>...and {len(html_changes) - 15} more</li>")
     html_lines.append('</ul>')
     with open(HTML_SNIPPET, 'w') as f:
         f.write('\n'.join(html_lines))
