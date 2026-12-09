@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-09 03:31 UTC
+Patriot Orbit Update — 2026-12-09 03:42 UTC
 
 No significant orbital changes detected this run.
 
@@ -28,18 +28,18 @@ Iranian Activity: 3 objects tracked.
 Total objects in master file: 5806
 
 Pull statistics:
-  YAOGAN             271 objects  (CelesTrak, 2.9s)
-  BEIDOU              64 objects  (CelesTrak, 3.1s)
-  GAOFEN              63 objects  (CelesTrak, 4.9s)
-  QIANFAN            275 objects  (CelesTrak, 3.2s)
-  FENGYUN           2025 objects  (CelesTrak, 10.0s)
-  HAIYANG             11 objects  (CelesTrak, 3.2s)
-  JILIN               41 objects  (CelesTrak, 2.8s)
-  TIANHUI             14 objects  (CelesTrak, 3.5s)
-  GLONASS            144 objects  (CelesTrak, 4.5s)
-  COSMOS            2880 objects  (CelesTrak, 2.9s)
-  KANOPUS              5 objects  (CelesTrak, 2.7s)
-  RESURS               9 objects  (CelesTrak, 2.7s)
-  MALLIGYONG           1 objects  (CelesTrak, 2.9s)
-  KHAYYAM              1 objects  (CelesTrak, 2.9s)
-  SAFIR                2 objects  (CelesTrak, 2.7s)
+  YAOGAN             271 objects  (CelesTrak, 2.8s)
+  BEIDOU              64 objects  (CelesTrak, 2.7s)
+  GAOFEN              63 objects  (CelesTrak, 4.1s)
+  QIANFAN            275 objects  (CelesTrak, 3.0s)
+  FENGYUN           2025 objects  (CelesTrak, 3.4s)
+  HAIYANG             11 objects  (CelesTrak, 2.9s)
+  JILIN               41 objects  (CelesTrak, 2.7s)
+  TIANHUI             14 objects  (CelesTrak, 2.7s)
+  GLONASS            144 objects  (CelesTrak, 2.8s)
+  COSMOS            2880 objects  (CelesTrak, 2.7s)
+  KANOPUS              5 objects  (CelesTrak, 2.6s)
+  RESURS               9 objects  (CelesTrak, 2.6s)
+  MALLIGYONG           1 objects  (CelesTrak, 2.8s)
+  KHAYYAM              1 objects  (CelesTrak, 2.6s)
+  SAFIR                2 objects  (CelesTrak, 2.6s)
