@@ -9,6 +9,7 @@ Primary source: Space-Track.org (with credentials)
 Fallback: CelesTrak public GP endpoints
 
 Designed to run on a schedule via GitHub Actions.
+COMPLIANT: One GP query per hour, then local filtering.
 """
 
 import os
@@ -30,12 +31,13 @@ CELESTRAK_HEADERS = {
     'User-Agent': 'PatriotOrbit/1.0 (public TLE/GP fallback; +https://patriotorbit.com)'
 }
 
-CONSTELLATIONS = [
-    '~~YAOGAN~~', '~~BEIDOU~~', '~~GAOFEN~~', '~~QIANFAN~~',
-    '~~FENGYUN~~', '~~HAIYANG~~', '~~JILIN~~', '~~TIANHUI~~',
-    '~~GLONASS~~', '~~COSMOS~~', '~~KANOPUS~~', '~~RESURS~~',
-    '~~KWANGMYONGSONG~~', '~~MALLIGYONG~~',
-    '~~NOOR~~', '~~KHAYYAM~~', '~~SAFIR~~'
+# Constellation keywords to keep after the single pull
+TARGET_KEYWORDS = [
+    'YAOGAN', 'BEIDOU', 'GAOFEN', 'QIANFAN',
+    'FENGYUN', 'HAIYANG', 'JILIN', 'TIANHUI',
+    'GLONASS', 'COSMOS', 'KANOPUS', 'RESURS',
+    'KWANGMYONGSONG', 'MALLIGYONG',
+    'NOOR', 'KHAYYAM', 'SAFIR'
 ]
 
 WATCHLIST_NORADS = []
@@ -106,6 +108,13 @@ def parse_tle_text(tle_text: str) -> list:
             i += 1
     return records
 
+def assign_constellation(name: str) -> str:
+    name_upper = str(name).upper()
+    for kw in TARGET_KEYWORDS:
+        if kw in name_upper:
+            return kw
+    return 'OTHER'
+
 # =============================================================================
 # DATA FETCHERS
 # =============================================================================
@@ -169,76 +178,81 @@ def load_previous_snapshot() -> pd.DataFrame | None:
 previous = load_previous_snapshot()
 
 # =============================================================================
-# MAIN DATA PULL
+# MAIN DATA PULL — ONE QUERY ONLY
 # =============================================================================
 all_dfs = []
 watchlist_data = []
 pull_stats = []
 
-log("Starting hourly-compliant pull...")
+log("Starting hourly-compliant pull (single GP query)...")
 
 st = None
+master_df = None
+source = None
+start = time.time()
+
 try:
     st = SpaceTrackClient(IDENTITY, PASSWORD)
-    _ = st.gp(norad_cat_id='25544', format='json')
-    log("Space-Track connection successful")
+    # Single compliant query: all objects updated in the last ~1 hour
+    data = st.gp(
+        decay_date='null-val',
+        creation_date='%3Enow-0.042',
+        format='json'
+    )
+    sats = json.loads(data)
+    if sats:
+        master_df = pd.DataFrame(sats)
+        source = 'Space-Track'
+        log(f"Space-Track single query returned {len(master_df)} objects")
 except Exception as e:
     log(f"Space-Track unavailable ({e}). Falling back to CelesTrak for this run.")
     st = None
 
-for raw_name in CONSTELLATIONS:
-    clean_name = raw_name.replace('~~', '')
-    df = None
-    source = None
-    start = time.time()
-
-    # Prefer Space-Track JSON (includes TLE lines)
-    if st is not None:
-        try:
-            data = st.gp(
-                object_name=raw_name,
-                format='json',
-                epoch='%3Enow-10',
-                decay_date='null-val'
-            )
-            sats = json.loads(data)
-            if sats:
-                df = pd.DataFrame(sats)
-                source = 'Space-Track'
-        except Exception as e:
-            log(f"Space-Track error on {clean_name}: {e}")
-
-    # CelesTrak TLE fallback (one request for the whole constellation)
-    if df is None or df.empty:
-        tle_records = fetch_celestrak_tle(raw_name)
+# Fallback: pull each constellation from CelesTrak if Space-Track failed
+if master_df is None or master_df.empty:
+    log("Using CelesTrak fallback (multiple requests, but only when Space-Track is down)")
+    fallback_dfs = []
+    for kw in TARGET_KEYWORDS:
+        tle_records = fetch_celestrak_tle(kw)
         if tle_records:
             df = pd.DataFrame(tle_records)
-            source = 'CelesTrak-TLE'
-        else:
-            # last resort: JSON
-            sats = fetch_celestrak_json(raw_name)
-            if sats:
-                df = pd.DataFrame(sats)
-                source = 'CelesTrak-JSON'
-        rate_limit_sleep(2.0)
+            df['CONSTELLATION'] = kw
+            fallback_dfs.append(df)
+        rate_limit_sleep(1.5)
+    if fallback_dfs:
+        master_df = pd.concat(fallback_dfs, ignore_index=True)
+        source = 'CelesTrak-TLE'
+        log(f"CelesTrak fallback returned {len(master_df)} objects")
 
-    if df is not None and not df.empty:
-        df['CONSTELLATION'] = clean_name
-        df['COUNTRY_CODE'] = COUNTRY_MAP.get(clean_name, 'UNK')
-        df = df[df['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)]
-        if not df.empty:
-            if 'NORAD_CAT_ID' in df.columns:
-                df['NORAD_CAT_ID'] = df['NORAD_CAT_ID'].astype(str)
-            if 'TLE_LINE1' not in df.columns:
-                df['TLE_LINE1'] = ''
-            if 'TLE_LINE2' not in df.columns:
-                df['TLE_LINE2'] = ''
-            all_dfs.append(df)
-            elapsed = time.time() - start
-            pull_stats.append((clean_name, len(df), source, elapsed))
-            log(f"Pulled {len(df):>5}  {clean_name:<16}  via {source:<14}  ({elapsed:.1f}s)")
+if master_df is not None and not master_df.empty:
+    # Assign constellation based on object name
+    if 'OBJECT_NAME' in master_df.columns:
+        master_df['CONSTELLATION'] = master_df['OBJECT_NAME'].apply(assign_constellation)
+    else:
+        master_df['CONSTELLATION'] = 'OTHER'
 
-    rate_limit_sleep(1.5)
+    # Keep only target constellations
+    master_df = master_df[master_df['CONSTELLATION'].isin(TARGET_KEYWORDS)].copy()
+
+    if not master_df.empty:
+        master_df['COUNTRY_CODE'] = master_df['CONSTELLATION'].map(COUNTRY_MAP).fillna('UNK')
+        master_df = master_df[master_df['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)]
+
+        if 'NORAD_CAT_ID' in master_df.columns:
+            master_df['NORAD_CAT_ID'] = master_df['NORAD_CAT_ID'].astype(str)
+        if 'TLE_LINE1' not in master_df.columns:
+            master_df['TLE_LINE1'] = ''
+        if 'TLE_LINE2' not in master_df.columns:
+            master_df['TLE_LINE2'] = ''
+
+        elapsed = time.time() - start
+        log(f"Filtered to {len(master_df)} target objects via {source} ({elapsed:.1f}s)")
+        all_dfs.append(master_df)
+        pull_stats.append(('ALL_TARGETS', len(master_df), source, elapsed))
+    else:
+        log("No target objects found after filtering")
+else:
+    log("No data retrieved from either source")
 
 # =============================================================================
 # WATCHLIST
@@ -368,7 +382,7 @@ if all_dfs:
 
     master.to_csv(PREV_SNAPSHOT, index=False)
     master.to_csv(MASTER_CSV, index=False)
-    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT} (with TLE lines)")
+    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT}")
 
     if changes:
         notes.append("Significant Orbital Changes Detected:")
