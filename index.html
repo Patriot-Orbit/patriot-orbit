@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patriot Orbit</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/4.1.4/satellite.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -114,6 +116,16 @@
       margin-top: 2px;
     }
     body.light .stat .label { color: #64748b; }
+    #map {
+      height: 420px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 24px;
+      background: rgba(10, 15, 25, 0.78);
+    }
+    body.light #map {
+      border-color: #e2e8f0;
+    }
     .notes, .major-movements, .position-card {
       background: rgba(10, 15, 25, 0.78);
       border: 1px solid rgba(255,255,255,0.12);
@@ -342,6 +354,7 @@
       header img { width: 220px; }
       .dark-toggle { position: static; margin-bottom: 12px; }
       .controls { flex-direction: column; }
+      #map { height: 320px; }
     }
   </style>
 </head>
@@ -382,6 +395,9 @@
     </div>
 
     <div class="stats" id="stats"></div>
+
+    <h2>Live Positions</h2>
+    <div id="map"></div>
 
     <h2>Major Movements</h2>
     <div class="major-movements" id="major-movements">Loading major movements...</div>
@@ -442,6 +458,7 @@
 
   <script>
     let allObjects = [];
+    let map, markers = [];
 
     function toggleDark() {
       document.body.classList.toggle('light');
@@ -529,6 +546,52 @@
       `;
     }
 
+    function initMap() {
+      if (map) return;
+      map = L.map('map').setView([20, 0], 2);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 6
+      }).addTo(map);
+      plotSatellites();
+    }
+
+    function plotSatellites() {
+      if (!map) return;
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+
+      const now = new Date();
+      allObjects.forEach(o => {
+        if (!o.TLE_LINE1 || !o.TLE_LINE2) return;
+        try {
+          const satrec = satellite.twoline2satrec(o.TLE_LINE1, o.TLE_LINE2);
+          const pv = satellite.propagate(satrec, now);
+          if (!pv.position) return;
+          const gmst = satellite.gstime(now);
+          const geo = satellite.eciToGeodetic(pv.position, gmst);
+          const lat = satellite.degreesLat(geo.latitude);
+          const lon = satellite.degreesLong(geo.longitude);
+
+          let color = '#8b949e';
+          if (o.COUNTRY_CODE === 'PRC') color = '#f87171';
+          else if (o.COUNTRY_CODE === 'CIS') color = '#60a5fa';
+          else if (o.COUNTRY_CODE === 'NKOR') color = '#fbbf24';
+          else if (o.COUNTRY_CODE === 'IRAN') color = '#34d399';
+
+          const radius = isFresh(o) ? 6 : 3.5;
+          const marker = L.circleMarker([lat, lon], {
+            radius,
+            color,
+            fillColor: color,
+            fillOpacity: 0.8,
+            weight: 1
+          }).addTo(map).bindPopup(`<b>${o.OBJECT_NAME || ''}</b><br>NORAD ${o.NORAD_CAT_ID || ''}<br>${o.CONSTELLATION || ''} · ${o.COUNTRY_CODE || ''}`);
+          markers.push(marker);
+        } catch (e) {}
+      });
+    }
+
     async function renderMajorMovements() {
       const el = document.getElementById('major-movements');
       if (!el) return;
@@ -546,7 +609,6 @@
         // fall through to default
       }
 
-      // Fallback: recent epochs
       const now = Date.now();
       const recent = allObjects.filter(o => {
         if (!o.EPOCH) return false;
@@ -774,6 +836,7 @@
         restoreFilters();
         filterTable();
         checkHighlights();
+        initMap();
       } catch (e) {
         console.error(e);
         const notesEl = document.getElementById('notes');
