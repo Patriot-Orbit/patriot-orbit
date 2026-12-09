@@ -202,6 +202,11 @@ for raw_name in CONSTELLATIONS:
         if not df.empty:
             if 'NORAD_CAT_ID' in df.columns:
                 df['NORAD_CAT_ID'] = df['NORAD_CAT_ID'].astype(str)
+            # Ensure TLE columns exist (Space-Track and CelesTrak usually provide them)
+            if 'TLE_LINE1' not in df.columns:
+                df['TLE_LINE1'] = ''
+            if 'TLE_LINE2' not in df.columns:
+                df['TLE_LINE2'] = ''
             all_dfs.append(df)
             elapsed = time.time() - start
             pull_stats.append((clean_name, len(df), source, elapsed))
@@ -273,7 +278,7 @@ if all_dfs:
     master = master[master['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
     master = safe_numeric(master, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
 
-       # Add fresh-epoch flag (last 12 hours) for frontend highlighting
+    # Add fresh-epoch flag (last 12 hours) for frontend highlighting
     if 'EPOCH' in master.columns:
         master['EPOCH_DT'] = pd.to_datetime(master['EPOCH'], errors='coerce', utc=True)
         cutoff = pd.Timestamp.utcnow() - pd.Timedelta(hours=12)
@@ -281,6 +286,12 @@ if all_dfs:
         master = master.drop(columns=['EPOCH_DT'])
     else:
         master['FRESH_EPOCH'] = False
+
+    # Guarantee TLE columns exist in the final master
+    if 'TLE_LINE1' not in master.columns:
+        master['TLE_LINE1'] = ''
+    if 'TLE_LINE2' not in master.columns:
+        master['TLE_LINE2'] = ''
 
     log(f"Master dataframe assembled: {len(master)} objects")
 
@@ -333,10 +344,10 @@ if all_dfs:
         except Exception as e:
             log(f"Change detection error (continuing): {e}")
 
-    # Persist snapshots
+    # Persist snapshots (now with TLE lines)
     master.to_csv(PREV_SNAPSHOT, index=False)
     master.to_csv(MASTER_CSV, index=False)
-    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT}")
+    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT} (with TLE_LINE1 / TLE_LINE2)")
 
     # Build notes content
     if changes:
