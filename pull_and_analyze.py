@@ -92,6 +92,29 @@ def describe_change(name, norad, param, old, new, unit=""):
         f"({old:.4f}{unit} → {new:.4f}{unit})"
     )
 
+def fill_missing_tles(df: pd.DataFrame) -> pd.DataFrame:
+    """If TLE lines are blank, fill them from CelesTrak TLE endpoint (rate-limited)."""
+    if 'TLE_LINE1' not in df.columns:
+        df['TLE_LINE1'] = ''
+    if 'TLE_LINE2' not in df.columns:
+        df['TLE_LINE2'] = ''
+
+    missing = df[(df['TLE_LINE1'].fillna('') == '') | (df['TLE_LINE2'].fillna('') == '')]
+    if missing.empty:
+        return df
+
+    log(f"Filling missing TLE lines for {len(missing)} objects via CelesTrak...")
+    for idx, row in missing.iterrows():
+        norad = str(row.get('NORAD_CAT_ID', '')).strip()
+        if not norad:
+            continue
+        name, l1, l2 = fetch_celestrak_tle_by_norad(norad)
+        if l1:
+            df.at[idx, 'TLE_LINE1'] = l1
+            df.at[idx, 'TLE_LINE2'] = l2 or ''
+        rate_limit_sleep(0.6)
+    return df
+
 # =============================================================================
 # DATA FETCHERS
 # =============================================================================
@@ -202,11 +225,16 @@ for raw_name in CONSTELLATIONS:
         if not df.empty:
             if 'NORAD_CAT_ID' in df.columns:
                 df['NORAD_CAT_ID'] = df['NORAD_CAT_ID'].astype(str)
-            # Ensure TLE columns exist (Space-Track and CelesTrak usually provide them)
+
+            # Guarantee TLE columns exist
             if 'TLE_LINE1' not in df.columns:
                 df['TLE_LINE1'] = ''
             if 'TLE_LINE2' not in df.columns:
                 df['TLE_LINE2'] = ''
+
+            # Fill any missing TLE lines
+            df = fill_missing_tles(df)
+
             all_dfs.append(df)
             elapsed = time.time() - start
             pull_stats.append((clean_name, len(df), source, elapsed))
@@ -287,7 +315,7 @@ if all_dfs:
     else:
         master['FRESH_EPOCH'] = False
 
-    # Guarantee TLE columns exist in the final master
+    # Final guarantee TLE columns exist
     if 'TLE_LINE1' not in master.columns:
         master['TLE_LINE1'] = ''
     if 'TLE_LINE2' not in master.columns:
@@ -344,10 +372,10 @@ if all_dfs:
         except Exception as e:
             log(f"Change detection error (continuing): {e}")
 
-    # Persist snapshots (now with TLE lines)
+    # Persist snapshots
     master.to_csv(PREV_SNAPSHOT, index=False)
     master.to_csv(MASTER_CSV, index=False)
-    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT} (with TLE_LINE1 / TLE_LINE2)")
+    log(f"Saved {MASTER_CSV} and {PREV_SNAPSHOT} (with TLE lines)")
 
     # Build notes content
     if changes:
