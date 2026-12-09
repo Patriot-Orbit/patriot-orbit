@@ -1,11 +1,11 @@
-Patriot Orbit Update — 2026-12-09 04:09 UTC
+Patriot Orbit Update — 2026-12-09 05:48 UTC
 
 No significant orbital changes detected this run.
 
-Chinese Activity: 2635 objects tracked.
+Chinese Activity: 2636 objects tracked.
 - Yaogan: 180 objects (includes known debris and triplets).
 - BEIDOU: 64 objects
-- FENGYUN: 2024 objects
+- FENGYUN: 2025 objects
 - GAOFEN: 63 objects
 - HAIYANG: 11 objects
 - JILIN: 41 objects
@@ -25,21 +25,21 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5670
+Total objects in master file: 5671
 
 Pull statistics:
-  YAOGAN             180 objects  (CelesTrak-TLE, 2.2s)
-  BEIDOU              64 objects  (CelesTrak-TLE, 2.1s)
-  GAOFEN              63 objects  (CelesTrak-TLE, 4.3s)
-  QIANFAN            238 objects  (CelesTrak-TLE, 2.4s)
-  FENGYUN           2024 objects  (CelesTrak-TLE, 2.5s)
-  HAIYANG             11 objects  (CelesTrak-TLE, 2.3s)
-  JILIN               41 objects  (CelesTrak-TLE, 2.1s)
-  TIANHUI             14 objects  (CelesTrak-TLE, 2.1s)
-  GLONASS            141 objects  (CelesTrak-TLE, 2.2s)
-  COSMOS            2876 objects  (CelesTrak-TLE, 5.7s)
-  KANOPUS              5 objects  (CelesTrak-TLE, 3.1s)
-  RESURS               9 objects  (CelesTrak-TLE, 2.3s)
-  MALLIGYONG           1 objects  (CelesTrak-TLE, 2.1s)
-  KHAYYAM              1 objects  (CelesTrak-TLE, 2.1s)
-  SAFIR                2 objects  (CelesTrak-TLE, 2.1s)
+  YAOGAN             180 objects  (CelesTrak-TLE, 8.4s)
+  BEIDOU              64 objects  (CelesTrak-TLE, 4.4s)
+  GAOFEN              63 objects  (CelesTrak-TLE, 8.9s)
+  QIANFAN            238 objects  (CelesTrak-TLE, 4.6s)
+  FENGYUN           2025 objects  (CelesTrak-TLE, 3.2s)
+  HAIYANG             11 objects  (CelesTrak-TLE, 2.6s)
+  JILIN               41 objects  (CelesTrak-TLE, 2.7s)
+  TIANHUI             14 objects  (CelesTrak-TLE, 2.4s)
+  GLONASS            141 objects  (CelesTrak-TLE, 2.3s)
+  COSMOS            2876 objects  (CelesTrak-TLE, 3.1s)
+  KANOPUS              5 objects  (CelesTrak-TLE, 2.2s)
+  RESURS               9 objects  (CelesTrak-TLE, 3.4s)
+  MALLIGYONG           1 objects  (CelesTrak-TLE, 3.9s)
+  KHAYYAM              1 objects  (CelesTrak-TLE, 2.3s)
+  SAFIR                2 objects  (CelesTrak-TLE, 2.3s)
