@@ -273,10 +273,10 @@ if all_dfs:
     master = master[master['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
     master = safe_numeric(master, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
 
-    # Add fresh-epoch flag (last 12 hours) for frontend highlighting
+       # Add fresh-epoch flag (last 12 hours) for frontend highlighting
     if 'EPOCH' in master.columns:
         master['EPOCH_DT'] = pd.to_datetime(master['EPOCH'], errors='coerce', utc=True)
-        cutoff = datetime.utcnow() - pd.Timedelta(hours=12)
+        cutoff = pd.Timestamp.utcnow() - pd.Timedelta(hours=12)
         master['FRESH_EPOCH'] = master['EPOCH_DT'] >= cutoff
         master = master.drop(columns=['EPOCH_DT'])
     else:
