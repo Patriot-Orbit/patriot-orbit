@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-09 21:20 UTC
+Patriot Orbit Update — 2026-12-09 23:20 UTC
 
 No significant orbital changes detected this run.
 
@@ -12,9 +12,9 @@ Chinese Activity: 2635 objects tracked.
 - QIANFAN: 238 objects
 - TIANHUI: 14 objects
 
-Russian Activity: 3029 objects tracked.
+Russian Activity: 3028 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2735 objects
+- COSMOS: 2734 objects
 - GLONASS: 280 objects
 - KANOPUS: 5 objects
 - RESURS: 9 objects
@@ -25,7 +25,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5668
+Total objects in master file: 5667
 
 Pull statistics:
-  ALL_TARGETS       5668 objects  (CelesTrak-TLE, 38.3s)
+  ALL_TARGETS       5667 objects  (CelesTrak-TLE, 34.9s)
