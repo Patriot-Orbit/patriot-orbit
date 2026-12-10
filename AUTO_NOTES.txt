@@ -1,24 +1,3 @@
-Patriot Orbit Update — 2026-12-10 05:56 UTC
+Patriot Orbit Update — 2026-12-10 08:36 UTC
 
-No significant orbital changes detected this run.
-
-Chinese Activity: 2330 objects tracked.
-- Yaogan: 0 objects (includes known debris and triplets).
-- FENGYUN: 2026 objects
-- GAOFEN: 22 objects
-- HAIYANG: 11 objects
-- JILIN: 19 objects
-- QIANFAN: 238 objects
-- TIANHUI: 14 objects
-
-Russian Activity: 0 objects tracked.
-North Korean Activity: 1 objects tracked.
-- Malligyong-1 remains the primary active object.
-
-Iranian Activity: 3 objects tracked.
-- Includes Noor military satellites and related objects.
-
-Total objects in master file: 2334
-
-Pull statistics:
-  ALL_TARGETS       2334 objects  (CelesTrak-TLE, 45.4s)
+No data pulled this run (both Space-Track and CelesTrak failed).
