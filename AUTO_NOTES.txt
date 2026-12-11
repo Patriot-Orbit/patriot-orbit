@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-11 03:53 UTC
+Patriot Orbit Update — 2026-12-11 05:55 UTC
 
 No significant orbital changes detected this run.
 
@@ -19,13 +19,11 @@ Russian Activity: 3029 objects tracked.
 - KANOPUS: 5 objects
 - RESURS: 9 objects
 
-North Korean Activity: 1 objects tracked.
-- Malligyong-1 remains the primary active object.
-
+North Korean Activity: 0 objects tracked.
 Iranian Activity: 3 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5669
+Total objects in master file: 5668
 
 Pull statistics:
-  ALL_TARGETS       5669 objects  (CelesTrak-TLE, 35.6s)
+  ALL_TARGETS       5668 objects  (CelesTrak-TLE, 80.8s)
