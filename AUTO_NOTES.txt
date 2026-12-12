@@ -1,3 +1,23 @@
-Patriot Orbit Update — 2026-12-12 05:44 UTC
+Patriot Orbit Update — 2026-12-12 07:49 UTC
 
-No data pulled this run (both Space-Track and CelesTrak failed).
+No significant orbital changes detected this run.
+
+Chinese Activity: 51 objects tracked.
+- Yaogan: 7 objects (includes known debris and triplets).
+- BEIDOU: 1 objects
+- FENGYUN: 24 objects
+- GAOFEN: 1 objects
+- QIANFAN: 18 objects
+
+Russian Activity: 158 objects tracked.
+- Includes GLONASS navigation and COSMOS reconnaissance satellites.
+- COSMOS: 155 objects
+- GLONASS: 2 objects
+- KANOPUS: 1 objects
+
+North Korean Activity: 0 objects tracked.
+Iranian Activity: 0 objects tracked.
+Total objects in master file: 209
+
+Pull statistics:
+  ALL_TARGETS        208 objects  (Space-Track, 1.3s)
