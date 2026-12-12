@@ -214,10 +214,10 @@ start = time.time()
 
 try:
     st = SpaceTrackClient(IDENTITY, PASSWORD)
-    # Single compliant query: all objects updated in the last ~1 hour
+    # Single compliant query: objects with epochs in the last 1 day
     data = st.gp(
         decay_date='null-val',
-        creation_date='%3Enow-0.042',
+        epoch='%3Enow-1',
         format='json'
     )
     sats = json.loads(data)
