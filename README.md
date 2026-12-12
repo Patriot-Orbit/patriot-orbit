@@ -11,7 +11,7 @@ Automated open-source space domain awareness tool that pulls public TLE data and
   - Russian satellites
   - North Korean objects
   - Iranian satellites
-- Runs automatically every 15-20 minutes via GitHub Actions
+- Runs automatically every hour via GitHub Actions
 
 ## Files
 
