@@ -1,15 +1,3 @@
-Patriot Orbit Update — 2026-12-12 03:40 UTC
+Patriot Orbit Update — 2026-12-12 05:44 UTC
 
-No significant orbital changes detected this run.
-
-Chinese Activity: 1 objects tracked.
-- Yaogan: 0 objects (includes known debris and triplets).
-- BEIDOU: 1 objects
-
-Russian Activity: 0 objects tracked.
-North Korean Activity: 0 objects tracked.
-Iranian Activity: 0 objects tracked.
-Total objects in master file: 1
-
-Pull statistics:
-  ALL_TARGETS          1 objects  (Space-Track, 1.3s)
+No data pulled this run (both Space-Track and CelesTrak failed).
