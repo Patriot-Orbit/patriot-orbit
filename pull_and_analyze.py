@@ -229,9 +229,9 @@ except Exception as e:
     log(f"Space-Track unavailable ({e}). Falling back to CelesTrak for this run.")
     st = None
 
-# Fallback: pull each constellation from CelesTrak if Space-Track failed
-if master_df is None or master_df.empty:
-    log("Using CelesTrak fallback (multiple requests, but only when Space-Track is down)")
+# Fallback: only use CelesTrak to fill gaps if Space-Track returned little or nothing
+if master_df is None or len(master_df) < 300:
+    log("Space-Track returned few/no objects — using CelesTrak to fill gaps")
     fallback_dfs = []
     for kw in TARGET_KEYWORDS:
         tle_records = fetch_celestrak_tle(kw)
@@ -241,9 +241,17 @@ if master_df is None or master_df.empty:
             fallback_dfs.append(df)
         rate_limit_sleep(1.5)
     if fallback_dfs:
-        master_df = pd.concat(fallback_dfs, ignore_index=True)
-        source = 'CelesTrak-TLE'
-        log(f"CelesTrak fallback returned {len(master_df)} objects")
+        celestrak_df = pd.concat(fallback_dfs, ignore_index=True)
+        if master_df is not None and not master_df.empty:
+            # Only add objects not already present from Space-Track
+            existing_ids = set(master_df['NORAD_CAT_ID'].astype(str))
+            celestrak_df = celestrak_df[~celestrak_df['NORAD_CAT_ID'].astype(str).isin(existing_ids)]
+            master_df = pd.concat([master_df, celestrak_df], ignore_index=True)
+            source = 'Space-Track + CelesTrak'
+        else:
+            master_df = celestrak_df
+            source = 'CelesTrak-TLE'
+        log(f"After CelesTrak gap fill: {len(master_df)} objects")
 
 if master_df is not None and not master_df.empty:
     # Assign constellation based on object name
