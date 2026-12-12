@@ -115,6 +115,21 @@ def assign_constellation(name: str) -> str:
             return kw
     return 'OTHER'
 
+def load_existing_master() -> pd.DataFrame | None:
+    """Load the current master CSV so we can merge new updates into it."""
+    if not os.path.exists(MASTER_CSV):
+        return None
+    try:
+        df = pd.read_csv(MASTER_CSV)
+        if 'NORAD_CAT_ID' in df.columns:
+            df['NORAD_CAT_ID'] = df['NORAD_CAT_ID'].astype(str)
+        df = safe_numeric(df, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
+        log(f"Loaded existing master CSV: {len(df)} objects")
+        return df
+    except Exception as e:
+        log(f"Failed to load existing master CSV: {e}")
+        return None
+
 # =============================================================================
 # DATA FETCHERS
 # =============================================================================
@@ -314,10 +329,23 @@ changes = []
 html_changes = []
 
 if all_dfs:
-    master = pd.concat(all_dfs, ignore_index=True)
-    master = master[master['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
-    master = safe_numeric(master, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
+    new_data = pd.concat(all_dfs, ignore_index=True)
+    new_data = new_data[new_data['COUNTRY_CODE'].isin(ALLOWED_COUNTRIES)].copy()
+    new_data = safe_numeric(new_data, ['INCLINATION', 'MEAN_MOTION', 'SEMIMAJOR_AXIS'])
 
+    # --- MERGE WITH EXISTING MASTER (prevents overwrite of full dataset) ---
+    existing = load_existing_master()
+    if existing is not None and not existing.empty:
+        # Drop objects that are being updated by this run, then append the new ones
+        updated_ids = set(new_data['NORAD_CAT_ID'].astype(str))
+        kept = existing[~existing['NORAD_CAT_ID'].astype(str).isin(updated_ids)]
+        master = pd.concat([kept, new_data], ignore_index=True)
+        log(f"Merged: kept {len(kept)} previous objects + {len(new_data)} new/updated = {len(master)} total")
+    else:
+        master = new_data.copy()
+        log(f"No existing master found — using new pull only ({len(master)} objects)")
+
+    # Ensure required columns
     if 'EPOCH' in master.columns:
         master['EPOCH_DT'] = pd.to_datetime(master['EPOCH'], errors='coerce', utc=True)
         cutoff = pd.Timestamp.utcnow() - pd.Timedelta(hours=12)
