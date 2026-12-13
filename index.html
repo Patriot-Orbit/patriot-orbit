@@ -669,7 +669,15 @@
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#9ca3af;">No matching objects</td></tr>';
         return;
       }
-      tbody.innerHTML = objects.slice(0, 100).map(o => {
+      const sorted = [...objects].sort((a, b) => {
+  const aFresh = isFresh(a) ? 1 : 0;
+  const bFresh = isFresh(b) ? 1 : 0;
+  if (aFresh !== bFresh) return bFresh - aFresh;
+  const aEpoch = a.EPOCH ? new Date(a.EPOCH).getTime() : 0;
+  const bEpoch = b.EPOCH ? new Date(b.EPOCH).getTime() : 0;
+  return bEpoch - aEpoch;
+});
+tbody.innerHTML = sorted.slice(0, 100).map(o => {
         const fresh = isFresh(o);
         const badge = fresh ? '<span class="fresh-badge">FRESH</span>' : '';
         return `
