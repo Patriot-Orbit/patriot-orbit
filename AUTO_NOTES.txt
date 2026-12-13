@@ -1,19 +1,20 @@
-Patriot Orbit Update — 2026-12-13 09:06 UTC
+Patriot Orbit Update — 2026-12-13 10:39 UTC
 
 Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0033 (15.8389 → 15.8422)
-- FENGYUN 1C DEB (NORAD 32203): Mean motion increased by 0.0095 (15.9946 → 16.0040)
-- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0024 (15.5593 → 15.5617)
-- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0027 (16.0855 → 16.0881)
-- FENGYUN 1C DEB * (NORAD 47041): Mean motion increased by 0.0019 (15.5245 → 15.5264)
-- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0010 (15.8939 → 15.8949)
-- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0017 (15.7659 → 15.7676)
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0017 (16.0881 → 16.0899)
+- QIANFAN-184 (NORAD 69402): Mean motion increased by 0.0397 (13.4705 → 13.5102)
+- YAOGAN-50 02 DEB (NORAD 100576): Mean motion increased by 0.0024 (14.4970 → 14.4993)
+- YAOGAN-50 02 DEB (NORAD 100578): Mean motion increased by 0.0014 (14.4322 → 14.4336)
+- YAOGAN-50 02 DEB (NORAD 100579): Mean motion increased by 0.0014 (14.3238 → 14.3252)
+- YAOGAN-50 02 DEB (NORAD 100581): Mean motion increased by 0.0018 (14.3684 → 14.3702)
+- YAOGAN-50 02 DEB (NORAD 100582): Mean motion increased by 0.0014 (14.2598 → 14.2611)
+- YAOGAN-50 02 DEB (NORAD 100587): Mean motion increased by 0.0011 (14.1631 → 14.1642)
 
-Chinese Activity: 2836 objects tracked.
-- Yaogan: 255 objects (includes known debris and triplets).
+Chinese Activity: 2840 objects tracked.
+- Yaogan: 258 objects (includes known debris and triplets).
 - APSTAR: 11 objects
 - BEIDOU: 64 objects
-- FENGYUN: 2029 objects
+- FENGYUN: 2030 objects
 - GAOFEN: 80 objects
 - HAIYANG: 11 objects
 - JILIN: 19 objects
@@ -27,10 +28,10 @@ Chinese Activity: 2836 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2925 objects tracked.
+Russian Activity: 2921 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2744 objects
-- GLONASS: 159 objects
+- COSMOS: 2743 objects
+- GLONASS: 156 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -44,4 +45,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5766
 
 Pull statistics:
-  ALL_TARGETS       4197 objects  (Space-Track, 2.6s)
+  ALL_TARGETS       4344 objects  (Space-Track, 2.6s)
