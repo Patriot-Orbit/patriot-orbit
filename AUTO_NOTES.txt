@@ -1,9 +1,13 @@
-Patriot Orbit Update — 2026-12-13 02:58 UTC
+Patriot Orbit Update — 2026-12-13 05:02 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0016 (15.9641 → 15.9658)
+- FENGYUN 1C DEB (NORAD 31281): Mean motion increased by 0.0014 (15.5025 → 15.5039)
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0016 (16.0838 → 16.0855)
+- QIANFAN-199 (NORAD 69417): Mean motion increased by 0.0409 (13.4693 → 13.5102)
 
-Chinese Activity: 2831 objects tracked.
-- Yaogan: 251 objects (includes known debris and triplets).
+Chinese Activity: 2836 objects tracked.
+- Yaogan: 255 objects (includes known debris and triplets).
 - APSTAR: 11 objects
 - BEIDOU: 64 objects
 - FENGYUN: 2029 objects
@@ -11,7 +15,7 @@ Chinese Activity: 2831 objects tracked.
 - HAIYANG: 11 objects
 - JILIN: 19 objects
 - LUOJIA: 1 objects
-- QIANFAN: 264 objects
+- QIANFAN: 265 objects
 - SHIJIAN: 25 objects
 - TIANHUI: 14 objects
 - TIANLIAN: 10 objects
@@ -20,10 +24,10 @@ Chinese Activity: 2831 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2945 objects tracked.
+Russian Activity: 2936 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2753 objects
-- GLONASS: 170 objects
+- COSMOS: 2747 objects
+- GLONASS: 167 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -34,7 +38,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5781
+Total objects in master file: 5777
 
 Pull statistics:
-  ALL_TARGETS       3948 objects  (Space-Track, 2.5s)
+  ALL_TARGETS       4174 objects  (Space-Track, 2.4s)
