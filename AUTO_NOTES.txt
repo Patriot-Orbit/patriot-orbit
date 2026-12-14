@@ -1,7 +1,6 @@
-Patriot Orbit Update — 2026-12-14 15:07 UTC
+Patriot Orbit Update — 2026-12-14 16:51 UTC
 
-Significant Orbital Changes Detected:
-- HAIYANG 2A (NORAD 37781): Mean motion decreased by 0.0268 (13.6914 → 13.6646)
+No significant orbital changes detected this run.
 
 Chinese Activity: 2847 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -38,4 +37,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5765
 
 Pull statistics:
-  ALL_TARGETS       3869 objects  (Space-Track, 3.4s)
+  ALL_TARGETS       3765 objects  (Space-Track, 2.6s)
