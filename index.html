@@ -126,7 +126,7 @@
     body.light #map {
       border-color: #e2e8f0;
     }
-    .notes, .major-movements, .position-card {
+    .notes, .major-movements, .position-card, .deep-space {
       background: rgba(10, 15, 25, 0.78);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px;
@@ -136,7 +136,7 @@
       line-height: 1.7;
       box-shadow: 0 8px 30px rgba(0,0,0,0.45);
     }
-    body.light .notes, body.light .major-movements, body.light .position-card {
+    body.light .notes, body.light .major-movements, body.light .position-card, body.light .deep-space {
       background: rgba(255,255,255,0.96);
       border-color: #e2e8f0;
       color: #1e2937;
@@ -359,6 +359,11 @@
       color: #f87171;
       font-size: 14px;
     }
+    .deep-space h3 { margin: 16px 0 8px; font-size: 18px; }
+    .deep-space ul { margin-left: 20px; }
+    .deep-space li { margin: 6px 0; }
+    .deep-space .status-active { color: #22c55e; }
+    .deep-space .status-inactive { color: #fbbf24; }
     @media (max-width: 640px) {
       .stats { flex-direction: column; }
       .stat { min-width: 0; }
@@ -455,6 +460,9 @@
     </div>
 
     <a class="download" href="MASTER_ALL_SPACE_OBJECTS.csv">Download Full Master CSV</a>
+
+    <h2>Lunar & Mars</h2>
+    <div class="deep-space" id="deep-space">Loading lunar & Mars data…</div>
 
     <h2>About</h2>
     <div class="about">
@@ -670,14 +678,14 @@
         return;
       }
       const sorted = [...objects].sort((a, b) => {
-  const aFresh = isFresh(a) ? 1 : 0;
-  const bFresh = isFresh(b) ? 1 : 0;
-  if (aFresh !== bFresh) return bFresh - aFresh;
-  const aEpoch = a.EPOCH ? new Date(a.EPOCH).getTime() : 0;
-  const bEpoch = b.EPOCH ? new Date(b.EPOCH).getTime() : 0;
-  return bEpoch - aEpoch;
-});
-tbody.innerHTML = sorted.slice(0, 100).map(o => {
+        const aFresh = isFresh(a) ? 1 : 0;
+        const bFresh = isFresh(b) ? 1 : 0;
+        if (aFresh !== bFresh) return bFresh - aFresh;
+        const aEpoch = a.EPOCH ? new Date(a.EPOCH).getTime() : 0;
+        const bEpoch = b.EPOCH ? new Date(b.EPOCH).getTime() : 0;
+        return bEpoch - aEpoch;
+      });
+      tbody.innerHTML = sorted.slice(0, 100).map(o => {
         const fresh = isFresh(o);
         const badge = fresh ? '<span class="fresh-badge">FRESH</span>' : '';
         return `
@@ -862,6 +870,39 @@ tbody.innerHTML = sorted.slice(0, 100).map(o => {
       showPosition(document.getElementById('pos-saved-' + idx), satrec, s.name);
     }
 
+    async function loadDeepSpace() {
+      const el = document.getElementById('deep-space');
+      if (!el) return;
+      try {
+        const res = await fetch('deep_space.json');
+        if (!res.ok) throw new Error('Failed to load');
+        const data = await res.json();
+        let html = `<div style="font-size:13px; color:#9ca3af; margin-bottom:12px;">Last updated: ${data.updated || '—'}<br>${data.note || ''}</div>`;
+        
+        if (data.lunar && data.lunar.length) {
+          html += '<h3>Lunar</h3><ul>';
+          data.lunar.forEach(o => {
+            const statusClass = o.status && o.status.toLowerCase().includes('active') ? 'status-active' : 'status-inactive';
+            html += `<li><strong>${o.name}</strong> — <span class="${statusClass}">${o.status}</span> (${o.type})<br><span style="font-size:13px; color:#9ca3af;">${o.notes || ''}</span></li>`;
+          });
+          html += '</ul>';
+        }
+        
+        if (data.mars && data.mars.length) {
+          html += '<h3>Mars</h3><ul>';
+          data.mars.forEach(o => {
+            const statusClass = o.status && o.status.toLowerCase().includes('active') ? 'status-active' : 'status-inactive';
+            html += `<li><strong>${o.name}</strong> — <span class="${statusClass}">${o.status}</span> (${o.type})<br><span style="font-size:13px; color:#9ca3af;">${o.notes || ''}</span></li>`;
+          });
+          html += '</ul>';
+        }
+        
+        el.innerHTML = html;
+      } catch (e) {
+        el.innerHTML = '<div class="error-msg">Failed to load lunar & Mars data.</div>';
+      }
+    }
+
     async function loadData() {
       const notesEl = document.getElementById('notes');
       const movEl = document.getElementById('major-movements');
@@ -889,6 +930,7 @@ tbody.innerHTML = sorted.slice(0, 100).map(o => {
         filterTable();
         checkHighlights();
         initMap();
+        loadDeepSpace();
 
         if (lastEl && lastEl.textContent.includes('Loading')) {
           lastEl.textContent = 'Data loaded';
