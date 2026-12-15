@@ -63,6 +63,7 @@ MASTER_CSV = 'MASTER_ALL_SPACE_OBJECTS.csv'
 NOTES_FILE = 'AUTO_NOTES.txt'
 WATCHLIST_JSON = 'watchlist_tles.json'
 HTML_SNIPPET = 'major_movements_snippet.html'
+DEEP_SPACE_JSON = 'deep_space.json'
 
 INCLINATION_THRESHOLD = 0.05
 MEAN_MOTION_THRESHOLD = 0.001
@@ -492,5 +493,66 @@ if html_changes:
     with open(HTML_SNIPPET, 'w') as f:
         f.write('\n'.join(html_lines))
     log(f"Wrote optional {HTML_SNIPPET}")
+
+# =============================================================================
+# DEEP SPACE (LUNAR & MARS) — curated status
+# =============================================================================
+# Note: Public TLEs do not cover these objects the same way as Earth satellites.
+# This file provides status for the website. Live positions require separate
+# ephemeris sources (e.g. JPL Horizons) and are not available via the same pipeline.
+deep_space = {
+    "updated": datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'),
+    "note": "Public TLEs do not cover lunar/Mars spacecraft. Status is curated from open sources.",
+    "lunar": [
+        {
+            "name": "Chang’e-4 Lander",
+            "country": "PRC",
+            "status": "Active (far side)",
+            "type": "Lander",
+            "notes": "Von Kármán crater. Yutu-2 rover still operating."
+        },
+        {
+            "name": "Yutu-2 Rover",
+            "country": "PRC",
+            "status": "Active",
+            "type": "Rover",
+            "notes": "Chang’e-4 rover"
+        },
+        {
+            "name": "Chang’e-5 Orbiter",
+            "country": "PRC",
+            "status": "In lunar orbit",
+            "type": "Orbiter",
+            "notes": "Sample return mission orbiter"
+        },
+        {
+            "name": "Chang’e-6 Orbiter",
+            "country": "PRC",
+            "status": "In lunar orbit",
+            "type": "Orbiter",
+            "notes": "2024 far-side sample return"
+        }
+    ],
+    "mars": [
+        {
+            "name": "Tianwen-1 Orbiter",
+            "country": "PRC",
+            "status": "Active",
+            "type": "Orbiter",
+            "notes": "Primary Chinese Mars orbiter"
+        },
+        {
+            "name": "Zhurong Rover",
+            "country": "PRC",
+            "status": "Inactive / unknown",
+            "type": "Rover",
+            "notes": "Tianwen-1 rover. Last contact ~2022."
+        }
+    ]
+}
+
+with open(DEEP_SPACE_JSON, 'w') as f:
+    json.dump(deep_space, f, indent=2)
+log(f"Wrote {DEEP_SPACE_JSON}")
 
 log("Run complete.")
