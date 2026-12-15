@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-15 21:33 UTC",
+  "note": "Public TLEs do not cover lunar/Mars spacecraft. Status is curated from open sources.",
+  "lunar": [
+    {
+      "name": "Chang\u2019e-4 Lander",
+      "country": "PRC",
+      "status": "Active (far side)",
+      "type": "Lander",
+      "notes": "Von K\u00e1rm\u00e1n crater. Yutu-2 rover still operating."
+    },
+    {
+      "name": "Yutu-2 Rover",
+      "country": "PRC",
+      "status": "Active",
+      "type": "Rover",
+      "notes": "Chang\u2019e-4 rover"
+    },
+    {
+      "name": "Chang\u2019e-5 Orbiter",
+      "country": "PRC",
+      "status": "In lunar orbit",
+      "type": "Orbiter",
+      "notes": "Sample return mission orbiter"
+    },
+    {
+      "name": "Chang\u2019e-6 Orbiter",
+      "country": "PRC",
+      "status": "In lunar orbit",
+      "type": "Orbiter",
+      "notes": "2024 far-side sample return"
+    }
+  ],
+  "mars": [
+    {
+      "name": "Tianwen-1 Orbiter",
+      "country": "PRC",
+      "status": "Active",
+      "type": "Orbiter",
+      "notes": "Primary Chinese Mars orbiter"
+    },
+    {
+      "name": "Zhurong Rover",
+      "country": "PRC",
+      "status": "Inactive / unknown",
+      "type": "Rover",
+      "notes": "Tianwen-1 rover. Last contact ~2022."
+    }
+  ]
+}
