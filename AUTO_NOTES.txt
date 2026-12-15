@@ -1,6 +1,25 @@
-Patriot Orbit Update — 2026-12-15 06:51 UTC
+Patriot Orbit Update — 2026-12-15 09:14 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- COSMOS 1275 DEB (NORAD 15767): Mean motion increased by 0.0038 (15.2290 → 15.2329)
+- FENGYUN 1C DEB (NORAD 31666): Mean motion increased by 0.0010 (15.0960 → 15.0970)
+- FENGYUN 1C DEB (NORAD 32203): Mean motion increased by 0.0048 (16.0188 → 16.0236)
+- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0028 (15.5719 → 15.5747)
+- COSMOS 2251 DEB (NORAD 34128): Mean motion increased by 0.0011 (15.3004 → 15.3015)
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0056 (16.1145 → 16.1201)
+- GAOFEN 14 (NORAD 47231): Mean motion decreased by 0.0031 (15.2576 → 15.2546)
+- QIANFAN-5 (NORAD 60383): Mean motion increased by 0.0396 (13.4704 → 13.5100)
+- QIANFAN-11 (NORAD 60389): Mean motion increased by 0.0019 (13.7732 → 13.7751)
+- COSMOS 2499 DEB (NORAD 60618): Mean motion increased by 0.0011 (13.2020 → 13.2031)
+- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0011 (15.7722 → 15.7733)
+- QIANFAN-208 (NORAD 69807): Mean motion decreased by 0.0077 (13.4769 → 13.4692)
+- QIANFAN-212 (NORAD 69811): Mean motion decreased by 0.0026 (13.4947 → 13.4921)
+- QIANFAN-214 (NORAD 69813): Mean motion decreased by 0.0024 (13.4892 → 13.4868)
+- QIANFAN-215 (NORAD 69814): Mean motion decreased by 0.0099 (13.6201 → 13.6102)
+- QIANFAN-216 (NORAD 69815): Mean motion decreased by 0.0275 (13.5367 → 13.5092)
+- QIANFAN-217 (NORAD 69816): Mean motion decreased by 0.0065 (13.6891 → 13.6826)
+- QIANFAN-218 (NORAD 69817): Mean motion decreased by 0.0124 (13.7405 → 13.7281)
+- QIANFAN-235 (NORAD 69864): Mean motion increased by 0.0019 (13.4678 → 13.4697)
 
 Chinese Activity: 2850 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -20,10 +39,10 @@ Chinese Activity: 2850 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2910 objects tracked.
+Russian Activity: 2909 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
 - COSMOS: 2742 objects
-- GLONASS: 146 objects
+- GLONASS: 145 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -34,7 +53,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5765
+Total objects in master file: 5764
 
 Pull statistics:
-  ALL_TARGETS       3555 objects  (Space-Track, 2.6s)
+  ALL_TARGETS       3715 objects  (Space-Track, 4.2s)
