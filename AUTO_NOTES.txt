@@ -1,9 +1,6 @@
-Patriot Orbit Update — 2026-12-16 08:08 UTC
+Patriot Orbit Update — 2026-12-16 09:06 UTC
 
-Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 31327): Mean motion increased by 0.0015 (15.2998 → 15.3013)
-- FENGYUN 1C DEB (NORAD 32203): Mean motion increased by 0.0118 (16.0236 → 16.0353)
-- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0022 (15.7743 → 15.7765)
+No significant orbital changes detected this run.
 
 Chinese Activity: 2852 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -40,4 +37,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5766
 
 Pull statistics:
-  ALL_TARGETS       3829 objects  (Space-Track, 2.8s)
+  ALL_TARGETS       3754 objects  (Space-Track, 2.9s)
