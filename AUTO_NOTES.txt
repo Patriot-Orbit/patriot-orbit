@@ -1,4 +1,4 @@
-Patriot Orbit Update — 2026-12-16 03:53 UTC
+Patriot Orbit Update — 2026-12-16 04:54 UTC
 
 No significant orbital changes detected this run.
 
@@ -37,4 +37,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5767
 
 Pull statistics:
-  ALL_TARGETS       3908 objects  (Space-Track, 2.9s)
+  ALL_TARGETS       3835 objects  (Space-Track, 2.8s)
