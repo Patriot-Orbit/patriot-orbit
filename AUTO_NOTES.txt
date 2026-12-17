@@ -1,16 +1,10 @@
-Patriot Orbit Update — 2026-12-16 23:43 UTC
+Patriot Orbit Update — 2026-12-17 01:10 UTC
 
 Significant Orbital Changes Detected:
-- QIANFAN-97 (NORAD 66039): Mean motion decreased by 0.0394 (13.5104 → 13.4710)
-- QIANFAN-100 (NORAD 66042): Mean motion decreased by 0.0407 (13.5104 → 13.4697)
-- GAOFEN 14-02 (NORAD 66175): Mean motion decreased by 0.0047 (15.2576 → 15.2528)
-- QIANFAN-212 (NORAD 69811): Mean motion decreased by 0.0100 (13.4826 → 13.4726)
-- QIANFAN-214 (NORAD 69813): Mean motion increased by 0.0115 (13.4676 → 13.4791)
-- QIANFAN-215 (NORAD 69814): Mean motion increased by 0.0162 (13.5942 → 13.6104)
-- QIANFAN-216 (NORAD 69815): Mean motion decreased by 0.0125 (13.5228 → 13.5103)
-- QIANFAN-217 (NORAD 69816): Mean motion decreased by 0.0407 (13.7072 → 13.6666)
-- QIANFAN-218 (NORAD 69817): Mean motion decreased by 0.0136 (13.7226 → 13.7091)
-- QIANFAN-232 (NORAD 69861): Mean motion increased by 0.0352 (13.4751 → 13.5104)
+- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0076 (16.1452 → 16.1528)
+- QIANFAN-1 (NORAD 60379): Mean motion increased by 0.0050 (13.7153 → 13.7203)
+- QIANFAN-11 (NORAD 60389): Mean motion increased by 0.0102 (13.7732 → 13.7834)
+- QIANFAN-13 (NORAD 60391): Mean motion increased by 0.0333 (13.7003 → 13.7336)
 
 Chinese Activity: 2852 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -30,10 +24,10 @@ Chinese Activity: 2852 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2909 objects tracked.
+Russian Activity: 2907 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
 - COSMOS: 2742 objects
-- GLONASS: 145 objects
+- GLONASS: 143 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -44,7 +38,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5766
+Total objects in master file: 5764
 
 Pull statistics:
-  ALL_TARGETS       3622 objects  (Space-Track, 2.6s)
+  ALL_TARGETS       3681 objects  (Space-Track, 2.7s)
