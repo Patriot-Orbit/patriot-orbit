@@ -1,29 +1,6 @@
-Patriot Orbit Update — 2026-12-18 08:16 UTC
+Patriot Orbit Update — 2026-12-18 09:04 UTC
 
-Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0035 (15.8705 → 15.8740)
-- FENGYUN 1C DEB (NORAD 30815): Mean motion increased by 0.0011 (14.9045 → 14.9056)
-- FENGYUN 1C DEB (NORAD 31281): Mean motion increased by 0.0010 (15.5093 → 15.5103)
-- FENGYUN 1C DEB (NORAD 32203): Mean motion increased by 0.0215 (16.0353 → 16.0568)
-- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0024 (15.5916 → 15.5940)
-- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0086 (16.1744 → 16.1830)
-- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0016 (15.9022 → 15.9038)
-- QIANFAN-1 (NORAD 60379): Mean motion increased by 0.0506 (13.6817 → 13.7322)
-- QIANFAN-13 (NORAD 60391): Mean motion increased by 0.0451 (13.7404 → 13.7855)
-- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0017 (15.7798 → 15.7815)
-- QIANFAN-40 (NORAD 62241): Mean motion increased by 0.0397 (13.4705 → 13.5102)
-- QIANFAN-49 (NORAD 62250): Mean motion increased by 0.0400 (13.4702 → 13.5102)
-- QIANFAN-51 (NORAD 62252): Mean motion increased by 0.0402 (13.4700 → 13.5102)
-- QIANFAN-70 (NORAD 62800): Mean motion decreased by 0.0088 (13.5092 → 13.5004)
-- QIANFAN-212 (NORAD 69811): Mean motion decreased by 0.0010 (13.4713 → 13.4703)
-- QIANFAN-214 (NORAD 69813): Mean motion decreased by 0.0148 (13.4839 → 13.4691)
-- QIANFAN-215 (NORAD 69814): Mean motion decreased by 0.0087 (13.5671 → 13.5585)
-- QIANFAN-216 (NORAD 69815): Mean motion increased by 0.0127 (13.4702 → 13.4829)
-- QIANFAN-217 (NORAD 69816): Mean motion decreased by 0.0036 (13.6560 → 13.6524)
-- QIANFAN-218 (NORAD 69817): Mean motion decreased by 0.0061 (13.6959 → 13.6897)
-- QIANFAN-224 (NORAD 69853): Mean motion decreased by 0.0407 (13.5103 → 13.4695)
-- QIANFAN-225 (NORAD 69854): Mean motion decreased by 0.0014 (13.4710 → 13.4695)
-- QIANFAN-232 (NORAD 69861): Mean motion increased by 0.0392 (13.4710 → 13.5102)
+No significant orbital changes detected this run.
 
 Chinese Activity: 2853 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -60,4 +37,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5766
 
 Pull statistics:
-  ALL_TARGETS       3765 objects  (Space-Track, 3.1s)
+  ALL_TARGETS       3666 objects  (Space-Track, 2.4s)
