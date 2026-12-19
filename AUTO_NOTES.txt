@@ -1,7 +1,6 @@
-Patriot Orbit Update — 2026-12-19 03:51 UTC
+Patriot Orbit Update — 2026-12-19 04:50 UTC
 
-Significant Orbital Changes Detected:
-- YAOGAN-36 05A (NORAD 57452): Mean motion decreased by 0.0011 (15.2307 → 15.2296)
+No significant orbital changes detected this run.
 
 Chinese Activity: 2853 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -38,4 +37,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5767
 
 Pull statistics:
-  ALL_TARGETS       4065 objects  (Space-Track, 2.8s)
+  ALL_TARGETS       3989 objects  (Space-Track, 2.2s)
