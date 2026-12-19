@@ -1,12 +1,7 @@
-Patriot Orbit Update — 2026-12-19 16:47 UTC
+Patriot Orbit Update — 2026-12-19 17:39 UTC
 
 Significant Orbital Changes Detected:
-- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0018 (15.9876 → 15.9894)
-- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0018 (15.8801 → 15.8818)
-- FENGYUN 1C DEB (NORAD 31281): Mean motion increased by 0.0014 (15.5103 → 15.5117)
-- COSMOS 2251 DEB (NORAD 40797): Mean motion increased by 0.0012 (15.2154 → 15.2166)
-- JILIN-01 GAOFEN 3F (NORAD 46458): Mean motion increased by 0.0051 (16.2111 → 16.2162)
-- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0011 (15.9045 → 15.9056)
+- YAOGAN-36 02A (NORAD 54042): Mean motion decreased by 0.0012 (15.2305 → 15.2293)
 
 Chinese Activity: 2854 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -43,4 +38,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5769
 
 Pull statistics:
-  ALL_TARGETS       4340 objects  (Space-Track, 2.8s)
+  ALL_TARGETS       4300 objects  (Space-Track, 2.6s)
