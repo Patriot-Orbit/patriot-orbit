@@ -1,6 +1,7 @@
-Patriot Orbit Update — 2026-12-20 07:01 UTC
+Patriot Orbit Update — 2026-12-20 07:56 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0019 (15.6016 → 15.6036)
 
 Chinese Activity: 2854 objects tracked.
 - Yaogan: 263 objects (includes known debris and triplets).
@@ -37,4 +38,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5769
 
 Pull statistics:
-  ALL_TARGETS       4147 objects  (Space-Track, 2.8s)
+  ALL_TARGETS       4058 objects  (Space-Track, 2.5s)
