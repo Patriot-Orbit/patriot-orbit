@@ -1,24 +1,9 @@
-Patriot Orbit Update — 2026-12-24 07:26 UTC
+Patriot Orbit Update — 2026-12-24 15:43 UTC
 
 Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 36283): Mean motion increased by 0.0012 (15.2750 → 15.2762)
-- FENGYUN 1C DEB (NORAD 41001): Mean motion increased by 0.0015 (14.7841 → 14.7857)
-- YAOGAN-36 02C (NORAD 54045): Mean motion increased by 0.0011 (15.7114 → 15.7124)
-- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0010 (15.7930 → 15.7940)
-- QIANFAN-215 (NORAD 69814): Mean motion decreased by 0.0032 (13.5295 → 13.5263)
-- YAOGAN-50 02 DEB (NORAD 101058): Mean motion increased by 0.0032 (14.4903 → 14.4935)
-- QIANFAN-249 (NORAD 101264): Mean motion decreased by 0.0382 (14.0627 → 14.0245)
-- QIANFAN-254 (NORAD 101269): Mean motion decreased by 0.0516 (14.0382 → 13.9866)
-- QIANFAN-255 (NORAD 101270): Mean motion decreased by 0.0495 (14.0857 → 14.0361)
-- QIANFAN-256 (NORAD 101271): Mean motion decreased by 0.0332 (14.0596 → 14.0265)
-- QIANFAN-257 (NORAD 101272): Mean motion decreased by 0.0519 (14.0334 → 13.9815)
-- QIANFAN-258 (NORAD 101273): Mean motion decreased by 0.0470 (14.0723 → 14.0253)
-- QIANFAN-260 (NORAD 101275): Mean motion decreased by 0.0532 (14.1460 → 14.0929)
-- QIANFAN-261 (NORAD 101276): Mean motion decreased by 0.0452 (14.0785 → 14.0334)
-- QIANFAN-262 (NORAD 101277): Mean motion decreased by 0.0407 (14.0798 → 14.0391)
-- QIANFAN-263 (NORAD 101278): Mean motion decreased by 0.0505 (14.0673 → 14.0167)
-- QIANFAN-264 (NORAD 101279): Mean motion decreased by 0.0516 (14.0854 → 14.0338)
-- YAOGAN-50 05 (NORAD 101715): Mean motion decreased by 0.1730 (14.0835 → 13.9105)
+- QIANFAN-73 (NORAD 63159): Mean motion decreased by 0.0402 (13.5103 → 13.4700)
+- QIANFAN-167 (NORAD 69384): Mean motion decreased by 0.0397 (13.5104 → 13.4707)
+- QIANFAN-210 (NORAD 69809): Mean motion decreased by 0.0013 (13.4696 → 13.4683)
 
 Chinese Activity: 2855 objects tracked.
 - Yaogan: 264 objects (includes known debris and triplets).
@@ -55,4 +40,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5775
 
 Pull statistics:
-  ALL_TARGETS       3703 objects  (Space-Track, 2.3s)
+  ALL_TARGETS       3009 objects  (Space-Track, 2.3s)
