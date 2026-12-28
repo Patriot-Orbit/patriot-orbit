@@ -1,6 +1,32 @@
-Patriot Orbit Update — 2026-12-27 23:53 UTC
+Patriot Orbit Update — 2026-12-28 06:33 UTC
 
-No significant orbital changes detected this run.
+Significant Orbital Changes Detected:
+- COSMOS 917 DEB (NORAD 27883): Mean motion increased by 0.0013 (2.0742 → 2.0755)
+- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0030 (15.9433 → 15.9462)
+- FENGYUN 1C DEB (NORAD 31218): Mean motion increased by 0.0011 (15.0027 → 15.0037)
+- FENGYUN 1C DEB (NORAD 31680): Mean motion increased by 0.0023 (15.6368 → 15.6391)
+- COSMOS 2251 DEB (NORAD 35073): Mean motion increased by 0.0156 (15.5244 → 15.5400)
+- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0013 (15.9177 → 15.9190)
+- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0012 (15.8051 → 15.8063)
+- QIANFAN-93 (NORAD 66035): Mean motion decreased by 0.0351 (13.5103 → 13.4752)
+- QIANFAN-95 (NORAD 66037): Mean motion decreased by 0.0401 (13.5101 → 13.4701)
+- QIANFAN-101 (NORAD 66043): Mean motion decreased by 0.0447 (14.2689 → 14.2243)
+- QIANFAN-106 (NORAD 66048): Mean motion decreased by 0.0404 (13.5102 → 13.4699)
+- QIANFAN-120 (NORAD 68647): Mean motion decreased by 0.0401 (13.5105 → 13.4704)
+- QIANFAN-209 (NORAD 69808): Mean motion decreased by 0.0109 (13.4805 → 13.4696)
+- QIANFAN-215 (NORAD 69814): Mean motion decreased by 0.0042 (13.5066 → 13.5024)
+- QIANFAN-229 (NORAD 69858): Mean motion decreased by 0.0400 (13.5104 → 13.4703)
+- QIANFAN-249 (NORAD 101264): Mean motion decreased by 0.0199 (13.9475 → 13.9277)
+- QIANFAN-250 (NORAD 101265): Mean motion decreased by 0.0158 (13.9077 → 13.8919)
+- QIANFAN-251 (NORAD 101266): Mean motion decreased by 0.0249 (13.9580 → 13.9331)
+- QIANFAN-252 (NORAD 101267): Mean motion decreased by 0.0225 (13.9079 → 13.8853)
+- QIANFAN-253 (NORAD 101268): Mean motion increased by 0.0031 (13.9252 → 13.9282)
+- QIANFAN-254 (NORAD 101269): Mean motion decreased by 0.0179 (13.9336 → 13.9157)
+- QIANFAN-255 (NORAD 101270): Mean motion decreased by 0.0145 (13.9762 → 13.9617)
+- QIANFAN-256 (NORAD 101271): Mean motion decreased by 0.0151 (13.9579 → 13.9428)
+- QIANFAN-257 (NORAD 101272): Mean motion decreased by 0.0205 (13.9227 → 13.9022)
+- QIANFAN-258 (NORAD 101273): Mean motion decreased by 0.0160 (13.9731 → 13.9571)
+- ...and 8 more changes
 
 Chinese Activity: 2856 objects tracked.
 - Yaogan: 264 objects (includes known debris and triplets).
@@ -37,4 +63,4 @@ Iranian Activity: 4 objects tracked.
 Total objects in master file: 5777
 
 Pull statistics:
-  ALL_TARGETS       4034 objects  (Space-Track, 2.7s)
+  ALL_TARGETS       3977 objects  (Space-Track, 2.6s)
