@@ -1,31 +1,19 @@
-Patriot Orbit Update — 2026-12-29 18:00 UTC
+Patriot Orbit Update — 2026-12-29 23:38 UTC
 
 Significant Orbital Changes Detected:
-- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0035 (16.0297 → 16.0332)
-- FENGYUN 1C DEB (NORAD 31281): Mean motion increased by 0.0014 (15.5212 → 15.5226)
-- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0065 (15.6589 → 15.6654)
-- YAOGAN-50 02 DEB (NORAD 100567): Mean motion increased by 0.0010 (13.9233 → 13.9243)
-- YAOGAN-50 02 DEB (NORAD 100574): Mean motion increased by 0.0011 (13.9149 → 13.9161)
-- YAOGAN-50 02 DEB (NORAD 100575): Mean motion increased by 0.0011 (13.9329 → 13.9340)
-- YAOGAN-50 02 DEB (NORAD 100579): Mean motion increased by 0.0025 (14.3418 → 14.3444)
-- YAOGAN-50 02 DEB (NORAD 100581): Mean motion increased by 0.0027 (14.3873 → 14.3900)
-- YAOGAN-50 02 DEB (NORAD 100583): Mean motion increased by 0.0010 (14.0290 → 14.0300)
-- YAOGAN-50 02 DEB (NORAD 100584): Mean motion increased by 0.0043 (14.1528 → 14.1571)
-- YAOGAN-50 02 DEB (NORAD 100586): Mean motion increased by 0.0015 (14.1622 → 14.1638)
-- YAOGAN-50 02 DEB (NORAD 100587): Mean motion increased by 0.0013 (14.1726 → 14.1738)
-- YAOGAN-50 02 DEB (NORAD 100593): Mean motion increased by 0.0011 (13.9635 → 13.9647)
-- YAOGAN-50 02 DEB (NORAD 100606): Mean motion increased by 0.0011 (13.9474 → 13.9485)
-- YAOGAN-50 02 DEB (NORAD 100805): Mean motion increased by 0.0017 (14.0808 → 14.0825)
-- YAOGAN-50 02 DEB (NORAD 100809): Mean motion increased by 0.0033 (14.0666 → 14.0699)
-- YAOGAN-50 02 DEB (NORAD 100813): Mean motion increased by 0.0018 (14.1294 → 14.1312)
-- YAOGAN-50 02 DEB (NORAD 100814): Mean motion increased by 0.0013 (14.0167 → 14.0181)
-- YAOGAN-50 02 DEB (NORAD 100816): Mean motion increased by 0.0011 (14.0037 → 14.0048)
-- YAOGAN-50 02 DEB (NORAD 100821): Mean motion increased by 0.0012 (13.9791 → 13.9803)
-- YAOGAN-50 02 DEB (NORAD 101054): Mean motion increased by 0.0014 (14.1447 → 14.1461)
-- YAOGAN-50 02 DEB (NORAD 101056): Mean motion increased by 0.0024 (13.9974 → 13.9998)
-- QIANFAN-253 (NORAD 101268): Mean motion increased by 0.0434 (13.9250 → 13.9685)
-- YAOGAN-50 02 DEB (NORAD 101403): Mean motion increased by 0.0011 (14.0150 → 14.0161)
-- YAOGAN-50 02 DEB (NORAD 101404): Mean motion increased by 0.0013 (14.0330 → 14.0343)
+- COSMOS 1275 DEB (NORAD 15767): Mean motion increased by 0.0011 (15.2506 → 15.2518)
+- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0037 (16.0332 → 16.0369)
+- COSMOS 917 DEB (NORAD 27883): Mean motion increased by 0.0015 (2.0769 → 2.0784)
+- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0073 (15.9508 → 15.9581)
+- FENGYUN 1C DEB (NORAD 31441): Mean motion increased by 0.0021 (15.2772 → 15.2794)
+- YAOGAN-30 R (NORAD 45460): Mean motion increased by 0.0073 (15.0418 → 15.0491)
+- TIANHUI 1-04 (NORAD 49049): Mean motion decreased by 0.0014 (15.2355 → 15.2341)
+- YAOGAN-35 03C (NORAD 53320): Mean motion increased by 0.0010 (15.6350 → 15.6360)
+- YAOGAN-36 02C (NORAD 54045): Mean motion increased by 0.0013 (15.7217 → 15.7230)
+- YAOGAN-36 05A (NORAD 57452): Mean motion decreased by 0.0011 (15.2304 → 15.2293)
+- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0026 (15.8107 → 15.8133)
+- COSMOS 2591 (NORAD 65267): Mean motion decreased by 0.0012 (15.9647 → 15.9635)
+- QIANFAN-215 (NORAD 69814): Mean motion increased by 0.0101 (13.5056 → 13.5157)
 
 Chinese Activity: 2869 objects tracked.
 - Yaogan: 274 objects (includes known debris and triplets).
@@ -45,10 +33,10 @@ Chinese Activity: 2869 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2952 objects tracked.
+Russian Activity: 2935 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2763 objects
-- GLONASS: 167 objects
+- COSMOS: 2760 objects
+- GLONASS: 153 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -59,7 +47,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5826
+Total objects in master file: 5809
 
 Pull statistics:
-  ALL_TARGETS       4106 objects  (Space-Track, 3.1s)
+  ALL_TARGETS       4116 objects  (Space-Track, 2.6s)
