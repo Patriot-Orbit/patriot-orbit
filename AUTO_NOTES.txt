@@ -1,32 +1,32 @@
-Patriot Orbit Update — 2026-12-30 06:26 UTC
+Patriot Orbit Update — 2026-12-30 15:10 UTC
 
 Significant Orbital Changes Detected:
-- COSMOS 2251 DEB (NORAD 34128): Mean motion increased by 0.0012 (15.3122 → 15.3133)
-- YAOGAN-30 T (NORAD 45462): Mean motion increased by 0.0096 (15.0345 → 15.0442)
-- YAOGAN-43 02B (NORAD 60946): Mean motion decreased by 0.0021 (15.2312 → 15.2291)
-- QIANFAN-120 (NORAD 68647): Mean motion increased by 0.0397 (13.4706 → 13.5102)
-- YAOGAN-50 02 DEB (NORAD 100566): Mean motion increased by 0.0013 (13.9078 → 13.9091)
-- YAOGAN-50 02 DEB (NORAD 100585): Mean motion increased by 0.0018 (14.1542 → 14.1560)
-- YAOGAN-50 02 DEB (NORAD 100596): Mean motion increased by 0.0012 (14.0302 → 14.0314)
-- YAOGAN-50 02 DEB (NORAD 100605): Mean motion increased by 0.0011 (13.9532 → 13.9543)
-- YAOGAN-50 02 DEB (NORAD 100803): Mean motion increased by 0.0013 (13.9398 → 13.9411)
-- QIANFAN-249 (NORAD 101264): Mean motion decreased by 0.0162 (13.9139 → 13.8977)
-- QIANFAN-250 (NORAD 101265): Mean motion decreased by 0.0166 (13.8780 → 13.8614)
-- QIANFAN-251 (NORAD 101266): Mean motion decreased by 0.0215 (13.9229 → 13.9014)
-- QIANFAN-252 (NORAD 101267): Mean motion decreased by 0.0179 (13.8714 → 13.8535)
-- QIANFAN-254 (NORAD 101269): Mean motion decreased by 0.0198 (13.9057 → 13.8858)
-- QIANFAN-255 (NORAD 101270): Mean motion decreased by 0.0090 (13.9472 → 13.9382)
-- QIANFAN-256 (NORAD 101271): Mean motion decreased by 0.0156 (13.9284 → 13.9128)
-- QIANFAN-257 (NORAD 101272): Mean motion decreased by 0.0188 (13.8900 → 13.8711)
-- QIANFAN-258 (NORAD 101273): Mean motion decreased by 0.0166 (13.9492 → 13.9327)
-- QIANFAN-259 (NORAD 101274): Mean motion decreased by 0.0135 (13.9342 → 13.9206)
-- QIANFAN-260 (NORAD 101275): Mean motion decreased by 0.0089 (14.0128 → 14.0039)
-- QIANFAN-261 (NORAD 101276): Mean motion decreased by 0.0161 (13.9494 → 13.9333)
-- QIANFAN-262 (NORAD 101277): Mean motion decreased by 0.0166 (13.9405 → 13.9239)
-- QIANFAN-263 (NORAD 101278): Mean motion decreased by 0.0210 (13.9239 → 13.9028)
-- QIANFAN-264 (NORAD 101279): Mean motion decreased by 0.0160 (13.9526 → 13.9366)
-- QIANFAN-265 (NORAD 101280): Mean motion decreased by 0.0160 (14.0270 → 14.0110)
-- ...and 5 more changes
+- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0040 (16.0369 → 16.0409)
+- FENGYUN 1C DEB (NORAD 30174): Mean motion increased by 0.0012 (15.1914 → 15.1927)
+- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0124 (15.6654 → 15.6777)
+- COSMOS 2251 DEB (NORAD 34451): Mean motion increased by 0.0026 (15.3135 → 15.3161)
+- COSMOS 2251 DEB (NORAD 35073): Mean motion increased by 0.0068 (15.5411 → 15.5479)
+- YAOGAN-30 R (NORAD 45460): Mean motion increased by 0.0035 (15.0491 → 15.0526)
+- YAOGAN-30 T (NORAD 45462): Mean motion increased by 0.0089 (15.0442 → 15.0530)
+- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0018 (15.9218 → 15.9237)
+- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0011 (15.8136 → 15.8147)
+- YAOGAN-50 02 DEB (NORAD 100576): Mean motion increased by 0.0093 (14.5346 → 14.5439)
+- YAOGAN-50 02 DEB (NORAD 100577): Mean motion increased by 0.0036 (14.1295 → 14.1331)
+- YAOGAN-50 02 DEB (NORAD 100578): Mean motion increased by 0.0061 (14.4549 → 14.4610)
+- YAOGAN-50 02 DEB (NORAD 100579): Mean motion increased by 0.0020 (14.3444 → 14.3463)
+- YAOGAN-50 02 DEB (NORAD 100580): Mean motion increased by 0.0013 (14.3486 → 14.3499)
+- YAOGAN-50 02 DEB (NORAD 100581): Mean motion increased by 0.0019 (14.3900 → 14.3920)
+- YAOGAN-50 02 DEB (NORAD 100582): Mean motion increased by 0.0045 (14.2731 → 14.2776)
+- YAOGAN-50 02 DEB (NORAD 100588): Mean motion increased by 0.0018 (14.2153 → 14.2171)
+- YAOGAN-50 02 DEB (NORAD 100591): Mean motion increased by 0.0054 (14.0971 → 14.1025)
+- YAOGAN-50 02 DEB (NORAD 100594): Mean motion increased by 0.0014 (13.9268 → 13.9282)
+- YAOGAN-50 02 DEB (NORAD 100598): Mean motion increased by 0.0029 (14.2115 → 14.2143)
+- YAOGAN-50 02 DEB (NORAD 100599): Mean motion increased by 0.0016 (13.9797 → 13.9813)
+- YAOGAN-50 02 DEB (NORAD 100809): Mean motion increased by 0.0014 (14.0699 → 14.0713)
+- YAOGAN-50 02 DEB (NORAD 100812): Mean motion increased by 0.0029 (14.1101 → 14.1129)
+- YAOGAN-50 02 DEB (NORAD 100819): Mean motion increased by 0.0019 (13.9950 → 13.9969)
+- YAOGAN-50 02 DEB (NORAD 101058): Mean motion increased by 0.0060 (14.5001 → 14.5061)
+- ...and 1 more changes
 
 Chinese Activity: 2871 objects tracked.
 - Yaogan: 276 objects (includes known debris and triplets).
@@ -46,10 +46,10 @@ Chinese Activity: 2871 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2929 objects tracked.
+Russian Activity: 2927 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
-- COSMOS: 2757 objects
-- GLONASS: 150 objects
+- COSMOS: 2756 objects
+- GLONASS: 149 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -60,7 +60,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5805
+Total objects in master file: 5803
 
 Pull statistics:
-  ALL_TARGETS       3980 objects  (Space-Track, 2.5s)
+  ALL_TARGETS       4122 objects  (Space-Track, 4.1s)
