@@ -1,31 +1,24 @@
-Patriot Orbit Update — 2027-01-01 08:19 UTC
+Patriot Orbit Update — 2027-01-01 17:25 UTC
 
 Significant Orbital Changes Detected:
-- FENGYUN 1C DEB (NORAD 30290): Mean motion increased by 0.0010 (15.1245 → 15.1255)
-- FENGYUN 1C DEB (NORAD 30764): Mean motion increased by 0.0019 (16.0002 → 16.0021)
-- FENGYUN 1C DEB (NORAD 31218): Mean motion increased by 0.0011 (15.0064 → 15.0075)
-- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0062 (15.6978 → 15.7040)
-- FENGYUN 1C DEB (NORAD 41003): Mean motion increased by 0.0016 (14.9452 → 14.9469)
-- YAOGAN-43 02A (NORAD 60945): Mean motion increased by 0.0011 (15.8226 → 15.8237)
-- QIANFAN-173 (NORAD 69390): Mean motion increased by 0.0254 (13.4849 → 13.5103)
-- QIANFAN-217 (NORAD 69816): Mean motion decreased by 0.0084 (13.6175 → 13.6091)
-- QIANFAN-218 (NORAD 69817): Mean motion decreased by 0.0070 (13.6694 → 13.6624)
-- QIANFAN-249 (NORAD 101264): Mean motion decreased by 0.0308 (13.8856 → 13.8548)
-- QIANFAN-250 (NORAD 101265): Mean motion decreased by 0.0206 (13.8383 → 13.8177)
-- QIANFAN-251 (NORAD 101266): Mean motion decreased by 0.0458 (13.9185 → 13.8727)
-- QIANFAN-252 (NORAD 101267): Mean motion decreased by 0.0199 (13.8312 → 13.8113)
-- QIANFAN-255 (NORAD 101270): Mean motion decreased by 0.0337 (13.9471 → 13.9135)
-- QIANFAN-256 (NORAD 101271): Mean motion decreased by 0.0183 (13.8927 → 13.8744)
-- QIANFAN-257 (NORAD 101272): Mean motion decreased by 0.0406 (13.8872 → 13.8467)
-- QIANFAN-258 (NORAD 101273): Mean motion decreased by 0.0387 (13.9511 → 13.9125)
-- QIANFAN-259 (NORAD 101274): Mean motion decreased by 0.0238 (13.9032 → 13.8794)
-- QIANFAN-260 (NORAD 101275): Mean motion decreased by 0.0293 (13.9976 → 13.9683)
-- QIANFAN-261 (NORAD 101276): Mean motion decreased by 0.0392 (13.9557 → 13.9165)
-- QIANFAN-262 (NORAD 101277): Mean motion decreased by 0.0516 (13.9433 → 13.8917)
-- QIANFAN-263 (NORAD 101278): Mean motion decreased by 0.0466 (13.9225 → 13.8759)
-- QIANFAN-264 (NORAD 101279): Mean motion decreased by 0.0368 (13.9566 → 13.9198)
-- QIANFAN-265 (NORAD 101280): Mean motion decreased by 0.0510 (14.0278 → 13.9768)
-- QIANFAN-266 (NORAD 101281): Mean motion decreased by 0.0440 (13.9254 → 13.8814)
+- COSMOS 1275 DEB (NORAD 15767): Mean motion increased by 0.0018 (15.2560 → 15.2577)
+- COSMOS 1743 (NORAD 16719): Mean motion increased by 0.0043 (16.0537 → 16.0580)
+- FENGYUN 1C DEB (NORAD 30174): Mean motion increased by 0.0014 (15.1953 → 15.1967)
+- COSMOS 2251 DEB (NORAD 33821): Mean motion increased by 0.0011 (15.5435 → 15.5446)
+- COSMOS 2251 DEB (NORAD 34036): Mean motion increased by 0.0032 (15.7040 → 15.7071)
+- COSMOS 2251 DEB (NORAD 34128): Mean motion increased by 0.0012 (15.3161 → 15.3172)
+- COSMOS 2251 DEB (NORAD 34451): Mean motion increased by 0.0022 (15.3194 → 15.3216)
+- COSMOS 2251 DEB (NORAD 37316): Mean motion increased by 0.0012 (15.1909 → 15.1921)
+- COSMOS 2535 DEB (NORAD 44641): Mean motion increased by 0.0013 (15.4019 → 15.4032)
+- COSMOS 1408 DEB (NORAD 50621): Mean motion increased by 0.0025 (15.9275 → 15.9300)
+- YAOGAN-50 02 DEB (NORAD 100578): Mean motion increased by 0.0057 (14.4610 → 14.4667)
+- YAOGAN-50 02 DEB (NORAD 100582): Mean motion increased by 0.0012 (14.2796 → 14.2808)
+- YAOGAN-50 02 DEB (NORAD 101054): Mean motion increased by 0.0021 (14.1461 → 14.1482)
+- QIANFAN-256 (NORAD 101271): Mean motion increased by 0.0323 (13.8744 → 13.9067)
+- QIANFAN-260 (NORAD 101275): Mean motion increased by 0.0293 (13.9683 → 13.9976)
+- YAOGAN-50 02 DEB (NORAD 101405): Mean motion increased by 0.0015 (14.3266 → 14.3282)
+- COSMOS 2622 (NORAD 101646): Mean motion increased by 0.0022 (15.8066 → 15.8087)
+- COSMOS 2625 (NORAD 101650): Mean motion increased by 0.0019 (15.8124 → 15.8142)
 
 Chinese Activity: 2871 objects tracked.
 - Yaogan: 276 objects (includes known debris and triplets).
@@ -45,10 +38,10 @@ Chinese Activity: 2871 objects tracked.
 - YUNHAI: 18 objects
 - ZHANGHENG: 2 objects
 
-Russian Activity: 2920 objects tracked.
+Russian Activity: 2921 objects tracked.
 - Includes GLONASS navigation and COSMOS reconnaissance satellites.
 - COSMOS: 2754 objects
-- GLONASS: 144 objects
+- GLONASS: 145 objects
 - KANOPUS: 5 objects
 - MERIDIAN: 8 objects
 - RESURS: 9 objects
@@ -59,7 +52,7 @@ North Korean Activity: 1 objects tracked.
 Iranian Activity: 4 objects tracked.
 - Includes Noor military satellites and related objects.
 
-Total objects in master file: 5796
+Total objects in master file: 5797
 
 Pull statistics:
-  ALL_TARGETS       4029 objects  (Space-Track, 2.5s)
+  ALL_TARGETS       3455 objects  (Space-Track, 2.6s)
